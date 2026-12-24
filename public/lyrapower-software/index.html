@@ -9,12 +9,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://lyrapower.github.io/lyrapower-software/card.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lyrapower. Software at a human scale. An exploded view of a luminous processor with optical glass layers.">
+<meta property="og:image:alt" content="Lyrapower software. Explore five interactive previews, starting with Voice Garden.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lyrapower — Independent software by Lyra Wang">
 <meta property="og:description" content="Four browser apps and one developer tool, made in San Diego. Explore the software and its source.">
 <meta property="og:url" content="https://lyrapower.github.io/lyrapower-software/">
-<meta name="theme-color" content="#f6f8fa">
+<meta name="theme-color" content="#080f1d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231a2826'/%3E%3Cpath d='M24 3Q25 23 45 24Q25 25 24 45Q23 25 3 24Q23 23 24 3' fill='%23ebca8b'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -131,7 +131,7 @@
 }
 </script>
 <style>
-:root{--paper:#f6f8fa;--ink:#10263c;--muted:#41576c;--gold:#426083;--rule:#cedbe5;--serif:'Iowan Old Style','Baskerville','Times New Roman',Georgia,'Songti SC','Noto Serif CJK SC',serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth}
+:root{--paper:#080f1d;--ink:#10263c;--muted:#41576c;--gold:#426083;--rule:#cedbe5;--serif:'Iowan Old Style','Baskerville','Times New Roman',Georgia,'Songti SC','Noto Serif CJK SC',serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,figure,dl,dd{margin:0}
 body{font:16px/1.6 'Helvetica Neue',Arial,'PingFang SC','Microsoft Yahei',sans-serif;background:radial-gradient(ellipse at 77% 14%,#cce9ff99,transparent 31%),var(--paper);-webkit-font-smoothing:antialiased}
@@ -163,18 +163,6 @@ em{font-weight:400;color:#355e88}
 .jump{gap:28px;background:var(--ink);color:white;border-radius:6px;width:fit-content;padding:14px 24px;margin-top:34px;font-size:14px;letter-spacing:.015em;transition:background .25s}
 .jump span:last-child,#form span:last-child{font:20px var(--serif);color:#e9c194;transition:transform .3s}
 .jump:hover{background:#285078}.jump:hover span:last-child{transform:translateY(3px)}
-.stage{position:relative;aspect-ratio:1.18;isolation:isolate}
-.stage:before{content:'';position:absolute;inset:7% 13%;background:radial-gradient(ellipse,#91cbff61,transparent 70%);z-index:-1}
-.stage:after{content:'';position:absolute;inset:94% 18% 0;background:radial-gradient(ellipse,#23476e1a,transparent 69%);filter:blur(6px);z-index:-1}
-canvas,.orbit{position:absolute;width:100%;height:100%;inset:0}
-canvas{cursor:grab;touch-action:pan-y pinch-zoom}
-canvas:active{cursor:grabbing}
-.orbit{display:grid;place-items:center}.orbit svg{width:68%;stroke-width:.4}
-figcaption{justify-content:center;gap:18px;margin-top:10px;min-height:44px}
-figcaption button{min-width:44px;min-height:44px;display:grid;place-items:center}
-#motion svg{width:29px;height:29px;stroke:currentColor;stroke-width:1.35;fill:none;border:1px solid #bdb3a2;border-radius:50%;padding:5px}
-#form{gap:12px}#form span:last-child{color:var(--gold)}#form:hover span:last-child{transform:translateX(4px)}
-.legend{color:var(--muted);font-size:10px;border-right:1px solid #cfc7b7;padding-right:19px}
 #products{padding-bottom:clamp(70px,10vw,155px)}
 .sectionhead{padding:45px 0 36px;border-top:1px solid #958970;align-items:baseline;gap:16px}
 h2{font-size:clamp(42px,4.3vw,72px);letter-spacing:-.047em}
@@ -219,6 +207,82 @@ footer .wrap{grid-template-columns:1fr;gap:35px}footer{padding:52px 0 30px}
 @media(max-width:350px){nav{gap:10px;font-size:12px}.logo{font-size:20px}.logo svg{display:none}.legend,#fig{font-size:9px}h1{font-size:48px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}article:is(:hover,:focus-within) .seal{transform:none}}
 
+:root{--ink:#eff4ff;--paper:#080f1d;--muted:#bbc9dc;--gold:#efcd9c;--rule:#ffffff24}
+body{background:radial-gradient(ellipse at 73% 17%,#13284885,transparent 36%),var(--paper)}
+header{height:76px}
+#switcher{display:grid;grid-template-columns:repeat(5,1fr);gap:1%;padding-top:20px}
+#switcher button{padding:14px 0 16px;border-bottom:1px solid var(--rule);color:var(--muted);font-size:13px;transition:color .3s}
+#switcher b{display:block;font-weight:500;font-size:clamp(15px,1.3vw,22px);letter-spacing:-.025em}
+#switcher svg{float:left;width:24%;max-width:58px;stroke:currentColor;margin:0 2%;opacity:.9}
+#switcher button[aria-pressed=true],#switcher button:hover{color:var(--gold);border-color:var(--gold);background:linear-gradient(transparent,#ffd6960b)}
+.hero{position:relative;display:grid;grid-template-columns:39% 61%;padding:18px 0 28px;align-items:center}
+.copy h2{font-size:clamp(54px,6.6vw,108px);margin:24px 0;line-height:1.02;letter-spacing:-.05em}
+html[lang=zh] .copy h2{letter-spacing:-.04em}
+.copy p{max-width:23em}
+.jump,.jump:hover{background:linear-gradient(115deg,#fff0d4,#dfbd8e);color:#142031;border-radius:30px;min-height:46px}
+.jump:hover{filter:brightness(1.09)}
+.open span:last-child,.jump span:last-child{font-size:0;display:inline-block;width:10px;height:10px;border-right:1px solid currentColor;border-top:1px solid currentColor;position:relative;color:inherit}
+.open span:last-child:before,.jump span:last-child:before{content:'';position:absolute;top:0;right:0;width:13px;height:1px;transform-origin:right;transform:rotate(-45deg);background:currentColor}
+figure{position:relative;isolation:isolate;height:clamp(465px,40vw,665px);width:100%}
+.orbit{font:180px var(--serif);color:var(--gold);text-align:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#transport{position:absolute;bottom:24px;left:0;display:flex;align-items:center;gap:12px}
+#motion,#form{min-height:44px;min-width:44px;justify-content:center;color:var(--gold)}
+#motion svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;border:1px solid #ffffff40;border-radius:50%;padding:5px}
+#demos>section{position:absolute;inset:0;display:grid;place-items:center}
+#demos button,.console label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:10px;font-size:14px}
+#demos button{padding:0 16px;border-radius:24px;background:#101e36c9;border:1px solid #c2ddff55;transition:background .25s}
+#demos button:is(:hover,[aria-pressed=true]){background:#ebce9f;color:#101926}
+.console,small{position:absolute;bottom:36px;display:flex;align-items:center;justify-content:center;gap:20px;width:100%}
+small{bottom:5px;color:var(--muted);font-size:12px}
+input[type=range]{accent-color:#efcd9c;width:clamp(90px,12vw,185px);height:40px;cursor:pointer}
+#pins{position:absolute;inset:0 0 84px}
+#pins button{position:absolute;transform:translateY(-50%)}
+#pins button:before{content:'';position:absolute;right:100%;height:1px;width:var(--line);background:#ffd9a0;pointer-events:none}
+#pins button:after{content:'';position:absolute;right:calc(100% + var(--line) - 5px);height:10px;width:10px;background:#fff5c8;border-radius:50%;box-shadow:0 0 0 6px #efcd9c42,0 0 20px #ffb869}
+#pain{color:var(--gold)}
+.sheet{width:min(95%,470px);padding:clamp(18px,3vw,42px);border:1px solid #adcfff40;background:linear-gradient(142deg,#1a304fdd,#0a1220ed);border-radius:22px;box-shadow:0 25px 90px #020a194d}
+pre,#amount,#gate b,#verdict,#answers button{font:clamp(16px,1.6vw,24px)/1.55 ui-monospace,monospace}
+pre{margin:22px 0}pre strong{color:#94ddff;font-weight:400}pre i{color:var(--gold)}
+#answers{display:flex;gap:6px}
+#answers button{padding:0 10px;font-size:14px}
+#reason{min-height:3em;margin-top:12px;font-size:14px}
+#verse{margin-bottom:146px;text-align:center;width:94%;text-shadow:0 2px 9px #08111e}
+#quote{font:clamp(26px,3vw,50px)/1.5 var(--serif);letter-spacing:.08em;margin:22px 0 10px}
+#translation{font:italic clamp(19px,1.8vw,30px)/1.35 var(--serif);max-width:23em;margin:auto}
+#gate p,#gate label{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+#amount{color:white;background:#081322;border:1px solid #9eb7ca;width:58%;text-align:right;padding:5px}
+#verdict{border-top:1px solid var(--rule);margin:22px 0;padding-top:15px;color:#93ebcd}
+#verdict.changed{color:#ffb397}
+.seal{stroke:#b8dffb}
+.sectionhead{border-color:var(--rule)}
+footer{background:#0d192b}
+@media(max-width:1000px){#switcher svg{display:none}.copy h2{font-size:5.9vw}}
+@media(max-width:760px){
+header{height:60px}.studio{width:94%}
+#switcher{padding-top:6px;gap:0}
+#switcher button{font-size:clamp(10px,2.7vw,14px);line-height:1.3;padding:10px 0}
+#switcher b{display:none}#switcher svg{display:block;float:none;width:32px;margin:0 auto 6px}
+.hero{display:flex;flex-direction:column;gap:0;padding:24px 0 14px}
+.copy{width:94%;display:block}.copy h2{font-size:clamp(36px,10.5vw,56px);margin:16px 0 12px}
+.copy p{font-size:15px;max-width:100%;line-height:1.45}
+.jump{margin-top:16px;font-size:13px;min-height:44px;padding:9px 16px}
+#edition{font-size:10px;letter-spacing:.08em}
+#transport{right:2%;left:auto;top:9px;bottom:auto;gap:4px}
+#fig{font-size:10px}
+figure{height:clamp(360px,94vw,430px);max-width:520px}
+#demos button,.console label,#pain{font-size:13px}
+.console{gap:10px}small{font-size:10px}
+.sheet{padding:18px}pre{margin:14px 0}
+#answers button{padding:0 7px;font-size:12px}
+#pins button{padding:0 9px}
+#gate b,#amount,#verdict{font-size:15px}
+}
+@media(max-width:360px){#switcher button{font-size:9px}#edition:before{display:none}.console{gap:5px}#pins button{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){
+#demos>section,#reason:not(:empty),#verdict.changed{animation:appear .36s ease-out}
+@keyframes appear{from{opacity:.35;transform:translateY(5px)}}
+}
 </style>
 </head>
 <body id="top">
@@ -232,24 +296,72 @@ footer .wrap{grid-template-columns:1fr;gap:35px}footer{padding:52px 0 30px}
 </nav>
 </header>
 <main>
-<section class="hero wrap" aria-labelledby="headline">
+<section class="wrap studio">
+<h1 class="sr">Lyrapower software</h1>
+<div id="switcher" hidden>
+<button data-id="voice-garden"><b>Voice Garden</b><span lang="en">See sound</span><span lang="zh">声音可视化</span></button>
+<button data-id="bodymap"><b>RELAE</b><span lang="en">Map pain</span><span lang="zh">标记痛点</span></button>
+<button data-id="mangxingji"><b>MangXingJi</b><span lang="en">Predict Python</span><span lang="zh">猜代码输出</span></button>
+<button data-id="earth-online-guide"><b>Earth Online</b><span lang="en">Read classics</span><span lang="zh">读古籍</span></button>
+<button data-id="contract-gate"><b>Contract Gate</b><span lang="en">Verify a file</span><span lang="zh">核对文件</span></button>
+</div>
+<div class="hero">
 <div class="copy">
-<div class="label eyebrow"><span lang="en">Independent software</span><span lang="zh">独立软件作品</span></div>
-<h1 id="headline"><span lang="en">Software at a<br><em>human scale.</em></span><span lang="zh">软件，<br><em>从人出发。</em></span></h1>
-<p><span lang="en">I’m Lyra Wang. I build tools to help people describe pain, see sound, learn at their own pace and check what AI agents deliver.</span><span lang="zh">我是 Lyra Wang。我做软件，帮你说清哪里疼、看见声音、按自己的节奏学习，也帮你核实 AI 智能体的交付。</span></p>
-<a class="jump" href="#products"><span lang="en">Explore the collection</span><span lang="zh">浏览全部产品</span><span aria-hidden="true">↓</span></a>
+<div class="label eyebrow" id="edition">Lyrapower Software</div>
+<h2 id="title" aria-live="polite"><span lang="en">Software at a human scale.</span><span lang="zh">软件，从人出发。</span></h2>
+<p id="description"><span lang="en">Explore five independent tools by Lyra Wang.</span><span lang="zh">探索 Lyra Wang 的五款软件。</span></p>
+<a class="jump" href="#products"><span lang="en">Explore the collection</span><span lang="zh">浏览全部产品</span> ↓</a>
 </div>
 <figure>
-<div class="stage">
-<div class="orbit" aria-hidden="true"><svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(0 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(15 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(30 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(45 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(60 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(75 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(90 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(105 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(120 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(135 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(150 40 40)"/><ellipse cx="40" cy="40" rx="12" ry="37" transform="rotate(165 40 40)"/></svg></div>
-<canvas aria-hidden="true" width="680" height="600"></canvas>
+<div class="orbit">✧</div>
+<canvas hidden aria-hidden="true"></canvas>
+<div id="demos" hidden>
+<section id="voice">
+<div class="console">
+<label><span lang="en">Intensity</span><span lang="zh">强度</span> <input id="power" type="range" min="0" max="100" value="52"></label>
+<button id="mic"><span lang="en">Use mic</span><span lang="zh">启用麦克风</span></button>
 </div>
-<figcaption hidden>
-<button id="motion" type="button" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
-<span class="legend"><span lang="en">Drag to turn</span><span lang="zh">拖动旋转</span></span>
-<button id="form" type="button"><span id="fig">01 / 03</span> <span aria-hidden="true">→</span></button>
-</figcaption>
+<small id="signal" role="status"></small>
+</section>
+<section id="body" hidden>
+<div id="pins">
+<button><span lang="en">Shoulder</span><span lang="zh">肩部</span></button><button><span lang="en">Wrist</span><span lang="zh">手腕</span></button><button><span lang="en">Knee</span><span lang="zh">膝部</span></button>
+</div>
+<div class="console"><label><span lang="en">Pain</span><span lang="zh">疼痛程度</span> <input id="level" type="range" min="0" max="10" value="4"></label><output id="pain"></output></div>
+<small><a href="/NOTICE.txt">RELAE · Z-Anatomy / BodyParts3D · CC BY-SA 4.0</a></small>
+</section>
+<section id="python" hidden>
+<div class="sheet">
+<div class="label">Python &nbsp; / &nbsp; <span lang="en">What prints?</span><span lang="zh">输出是什么？</span></div>
+<pre>a = [<i>1</i>, <i>2</i>]
+b = a
+b.<strong>append</strong>(<i>3</i>)
+<strong>print</strong>(a)</pre>
+<div id="answers"><button>[1, 2]</button><button>[1, 2, 3]</button><button>[3]</button></div>
+<p role="status" id="reason"></p>
+</div>
+</section>
+<section id="book" hidden>
+<div id="verse"><div class="label"><span lang="en">Tao Te Ching</span><span lang="zh">道德经</span> · <span id="chapter"></span></div>
+<div lang="zh" id="quote"></div><p lang="en" id="translation"></p></div>
+<div class="console"><button id="prev">← <span lang="en">Previous</span><span lang="zh">上一页</span></button><button id="next"><span lang="en">Next</span><span lang="zh">下一页</span> →</button></div>
+</section>
+<section id="gate" hidden>
+<div class="sheet">
+<div class="label"><span lang="en">Byte comparison</span><span lang="zh">逐字节比对</span> · invoice.txt</div>
+<p><span lang="en">Approved</span><span lang="zh">批准金额</span> <b>1,280.00</b></p>
+<label><span lang="en">Delivered</span><span lang="zh">交付金额</span> <input id="amount" maxlength="14" value="1,280.00" autocomplete="off" spellcheck="false"></label>
+<div id="verdict" role="status"></div>
+<button id="change"><span lang="en">Change amount</span><span lang="zh">改动金额</span></button> <button id="restore"><span lang="en">Restore</span><span lang="zh">还原</span></button>
+</div>
+</section>
+</div>
 </figure>
+<div id="transport" hidden>
+<button id="motion"><svg viewBox="0 0 24 24"><path/></svg></button>
+<button id="form"><span id="fig"></span> &nbsp; →</button>
+</div>
+</div>
 </section>
 <section id="products" class="wrap">
 <div class="sectionhead"><h2><span lang="en">The collection</span><span lang="zh">产品目录</span></h2>
@@ -318,9 +430,9 @@ function labels(){
   root.lang = zh ? 'zh' : 'en';
   $('lang').lang = zh ? 'en' : 'zh';
   $('lang').textContent = zh ? 'EN' : '中文';
-  $('motion').setAttribute('aria-label', zh ? (animate?'暂停转动':'继续转动') : (animate?'Pause motion':'Resume motion'));
+  $('motion').setAttribute('aria-label', zh ? (animate?'暂停动画':'继续动画') : (animate?'Pause motion':'Resume motion'));
   $('motion').querySelector('path').setAttribute('d', animate?'M9 5v14M15 5v14':'M7 5L18 12L7 19Z');
-  $('form').setAttribute('aria-label', zh?'切换造型':'Next sculpture');
+  $('form').setAttribute('aria-label', zh?'下一款软件':'Next product');
 }
 $('lang').hidden=false;
 $('lang').onclick=()=>{
@@ -332,156 +444,239 @@ $('lang').onclick=()=>{
 };
 labels();
 
-// Project optical plates from back to front. Keep the viewing angle above
-// the stack so that each translucent surface reveals the layers below.
-function sculpture(ctx){
-  const {sin,cos,PI} = Math;
-  let phase=0, type=0, yaw=0, pitch=0, speed=0, frame=0, last=0, visible=true;
-  let drag=null;
-  function draw(){
-    const w=canvas.width,h=canvas.height,scale=Math.min(w/600,h/510);
-    ctx.clearRect(0,0,w,h);
-    ctx.setTransform(scale,0,0,scale,w/2,h*.48);
-    const angle=.67+yaw+.32*sin(phase*.55);
-    const tilt=.46+.1*sin(phase*.75)+.12*Math.tanh(pitch);
-    const gap=51+4*sin(phase*1.4);
-    function path(points,fill,stroke,line=1){
-      ctx.beginPath();
-      for(const [x,y] of points) ctx.lineTo(x,y);
-      if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
-      if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}
-    }
-    function gradient(colors,r){
-      const g=ctx.createLinearGradient(-r,-r*.3,r,r*.3);
-      colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));
-      return g;
-    }
-    function glow(x,y,r,color){
-      const g=ctx.createRadialGradient(x,y,0,x,y,r);
-      g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
-      ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
-    }
-    const glass=['#679cb999','#faffffbd','#b4dbf666','#ffffffbd','#7ea6c694'];
-    const metal=['#183853','#79a5bd','#0e2949','#29516c','#b0d4ea','#112940'];
-    const gold=['#985422','#fff8cb','#c39050','#fffde6','#ae6937'];
-    const n=[4,6,3][type];
-    // Fine registration marks stay fixed while the assembly turns.
-    for(const x of [-253,253]) for(const y of [-177,177]){
-      path([[x-6,y],[x+6,y]],null,'#52789299');
-      path([[x,y-6],[x,y+6]],null,'#52789299');
-    }
-    ctx.save();ctx.scale(1,.15);glow(0,1430,200,'#143a6359');ctx.restore();
-    for(let k=-2;k<=2;k++){
-      const dark=k===-2||k===0;
-      const a=angle+PI/n+(type===2?k*.28:0);
-      const r=[184,174,155,174,184][k+2], y=-k*gap;
-      const point=(i,size,dy=0)=>[size*cos(a+i*2*PI/n),y+dy+size*tilt*sin(a+i*2*PI/n)];
-      function plate(size,depth,face,edge){
-        const top=Array.from({length:n},(_,i)=>point(i,size));
-        const side=gradient(edge,size);
-        for(let i=0;i<n;i++){
-          const [x1,y1]=top[i],[x2,y2]=top[(i+1)%n];
-          if(x2<x1)path([[x1,y1],[x2,y2],[x2,y2+depth],[x1,y1+depth]],side,'#ecfbffce',.85);
-        }
-        path(top,face,'#ffffffee',1.5);
-        path(top,null,'#45739380',.5);
-      }
-      plate(r,dark?13:7,gradient(dark?['#254c66','#10243c','#416882']:glass,r),dark?metal:['#4782a9','#ffffff','#73aecd','#e1fcff','#557a9a']);
-      for(const d of [5,10,30]){
-        path(Array.from({length:n+1},(_,i)=>point(i,r-d)),null,dark?'#a6e3ff80':'#ffffffed',.9);
-      }
-      for(let i=0;i<n;i++){
-        const [x,z]=point(i,r-17);
-        if(k<2){
-          ctx.setLineDash([2,5]);
-          path([[x,z],[x,z-gap]],null,'#4a85a47a',.8);
-          ctx.setLineDash([]);
-        }
-        glow(x,z,9,'#c1faff');
-        path([[x-2,z],[x+2,z]],null,'white',3);
-        // In-plane traces terminate at contacts on the etched perimeter.
-        const edge=(s,t)=>{
-          const p=point(i,s),q=point(i+1,s);
-          return p.map((v,j)=>v+(q[j]-v)*t);
-        };
-        for(let j=1;j<20;j++){
-          const t=j/20;
-          path([edge(r-24,t),edge(r-15,t)],null,dark?'#cceeffaa':'#406d9288',.9);
-          if(k===0||k===-2){
-            path([edge(r-33,t),edge(94,t),edge(78,.15+t*.7),edge(48,.15+t*.7)],null,j%4?'#72cfff8a':'#ffe1a1',.8);
-          }
-        }
-      }
-      if(k===0){
-        plate(65,6,gradient(gold,60),gold);
-        glow(0,y,84,'#ffcc66c9');
-        glow(0,y,42,'#fffde1');
-      }
-      if(k>0)glow(0,y,55,'#d9faff88');
-      const [x,z]=point(0,r);
-      glow(x,z,23,'#ffffff');
-    }
-    ctx.resetTransform();
-  }
-  function tick(now){
-    frame=0;
-    if(animate&&!drag&&last&&now-last<40){request();return}
-    const dt=last?Math.min(.065,(now-last)/1000):0;last=now;
-    if(animate&&!drag){phase+=dt*.43;yaw+=dt*speed;speed*=Math.exp(-dt*3.8)}
-    draw();
-    if(animate&&!drag) request();
-  }
-  function request(){
-    if(!frame&&visible&&!document.hidden) frame=requestAnimationFrame(tick);
-  }
-  function resize(){
-    const d=Math.min(2,window.devicePixelRatio||1,1080/Math.max(1,canvas.clientWidth));
-    const w=Math.max(1,Math.round(canvas.clientWidth*d));
-    const h=Math.max(1,Math.round(canvas.clientHeight*d));
-    if(canvas.width===w && canvas.height===h)return;
-    canvas.width=w;
-    canvas.height=h;
-    // Resizing erases the bitmap, including when reduced motion stops the loop.
-    draw();
-  }
-  function motion(on){animate=on;last=speed=0;labels();request()}
-  $('motion').onclick=()=>motion(!animate);
-  reduced.addEventListener('change',()=>motion(!reduced.matches));
-  $('form').onclick=()=>{
-    type=(type+1)%3;yaw=pitch=speed=last=0;
-    $('fig').textContent='0'+(type+1)+' / 03';
-    draw();request();
-  };
-  canvas.onpointerdown=e=>{
-    if(!e.isPrimary||e.button!==0) return;
-    canvas.setPointerCapture(e.pointerId);
-    drag=e; speed=0;
-  };
-  canvas.onpointermove=e=>{
-    if(!drag||drag.pointerId!==e.pointerId) return;
-    const dx=(e.clientX-drag.clientX)*.009;
-    yaw+=dx; pitch+=(e.clientY-drag.clientY)*.007;
-    speed=animate?Math.max(-2,Math.min(2,dx*1000/Math.max(8,e.timeStamp-drag.timeStamp))):0;
-    drag=e;request();
-  };
-  canvas.onlostpointercapture=e=>{
-    if(drag?.pointerId!==e.pointerId)return;
-    if(e.timeStamp-drag.timeStamp>90)speed=0;
-    drag=null;last=0;request();
-  };
-  document.addEventListener('visibilitychange',()=>{last=0;request()});
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;last=0;request();
-  }).observe(canvas);
-  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
-  else window.addEventListener('resize',resize);
-  resize(); draw(); request();
-  document.querySelector('.orbit').hidden=true;
-  document.querySelector('figcaption').hidden=false;
-}
+const tabs=[...$('switcher').children], demos=[...$('demos').children];
+const en=[
+  'Move the slider to shape the galaxy, or let your voice move the stars.',
+  'Tap a marker and rate the pain. Try a sample entry here without saving it.',
+  'Two names, one Python list. Guess the output, then see why.',
+  'Turn the pages of the Tao Te Ching. Read each line in Chinese and English.',
+  'Edit the delivered amount to see a byte check fail. This browser sample runs only the comparison.'
+];
+const cn=[
+  '滑动调节星群，或打开麦克风，让星光随你的声音起伏。',
+  '点选身体部位，滑动记录疼痛程度。这里只做体验，不保存记录。',
+  '两个名字，一份 Python 列表。猜猜会输出什么，再看原因。',
+  '翻读《道德经》，在山水之间逐句对照中英文。',
+  '试着改动交付金额，看看文件核对结果。此处仅演示浏览器内的字节比对。'
+];
+const tr=(a,b)=>zh?b:a;
 const ctx=canvas.getContext('2d');
-if(ctx)sculpture(ctx);
+let current=0,pin=0,answer=-1,leaf=0,time=0,frame=0,last=0,inView=true,bodyData;
+const pins=[...$('pins').children],answers=[...$('answers').children];
+const verses=[
+  ['08','上善若水。','The highest good is like water.'],
+  ['08','水善利万物而不争。','Water nourishes all things without competing.'],
+  ['64','千里之行，始于足下。','A journey of a thousand miles begins beneath your feet.']
+];
+function bodyLabel(){
+  pins.forEach((b,i)=>b.setAttribute('aria-pressed',pin===i));
+  $('pain').value=pins[pin].innerText+' · '+$('level').value+'/10';
+}
+function quiz(){
+  answers.forEach((b,i)=>b.setAttribute('aria-pressed',answer===i));
+  $('reason').textContent=answer<0?'':(answer===1?tr('Correct. ','答对了。'):tr('Try again. ','再试试。'))+
+    tr('Both names refer to the same list. Appending through b changes a too.','a 和 b 指向同一个列表。通过 b 添加 3，a 也会变。');
+}
+function read(){
+  [$('chapter').textContent,$('quote').textContent,$('translation').textContent]=verses[leaf];
+  draw();
+}
+function verify(){
+  const bytes=v=>new TextEncoder().encode('Invoice 0417\nTotal due '+v);
+  const ref=bytes('1,280.00'),file=bytes($('amount').value);
+  const same=ref.length===file.length&&ref.every((n,i)=>n===file[i]);
+  $('verdict').classList.toggle('changed',!same);
+  $('verdict').textContent=same?tr('✓ Bytes match','✓ 字节一致'):tr('× File changed','× 文件已改动');
+}
+pins.forEach((b,i)=>b.onclick=()=>{pin=i;bodyLabel();draw()});
+answers.forEach((b,i)=>b.onclick=()=>{answer=i;quiz()});
+$('level').oninput=bodyLabel;
+$('prev').onclick=()=>{leaf=(leaf+2)%3;read()};
+$('next').onclick=()=>{leaf=(leaf+1)%3;read()};
+$('amount').oninput=verify;
+$('change').onclick=()=>{$('amount').value='7,280.00';verify()};
+$('restore').onclick=()=>{$('amount').value='1,280.00';verify()};
 
+// No output node or recorder. Late permission grants must release their tracks.
+let session=null,failed=false;
+function micLabel(){
+  $('power').disabled=!!session;
+  $('mic').textContent=session?tr('Stop mic','关闭麦克风'):tr('Use mic','启用麦克风');
+  $('signal').textContent=failed?tr('Mic unavailable. Use the slider.','麦克风不可用，请用滑杆。'):
+    session?(session.stream?tr('Live · On device only','实时响应 · 仅在本机处理'):tr('Waiting for permission','等待授权')):
+    tr('Visual demo · Mic off','动态演示 · 麦克风已关闭');
+}
+function stopMic(){
+  const s=session;session=null;
+  s?.stream?.getTracks().forEach(t=>t.stop());
+  if(s?.audio)s.audio.close().catch(()=>{});
+  micLabel();
+}
+$('mic').onclick=async()=>{
+  if(session){stopMic();return}
+  if(current!==0||document.hidden)return;
+  failed=false;
+  const s=session={};micLabel();
+  try{
+    s.audio=new AudioContext();
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(s!==session){stream.getTracks().forEach(t=>t.stop());return}
+    s.stream=stream;
+    stream.getTracks().forEach(t=>t.onended=()=>{if(session===s)stopMic()});
+    s.analyser=s.audio.createAnalyser();
+    s.analyser.fftSize=512;
+    s.buffer=new Uint8Array(512);
+    s.audio.createMediaStreamSource(stream).connect(s.analyser);
+    await s.audio.resume();
+    if(s===session){micLabel();motion(true)}
+  }catch{if(s===session){failed=true;stopMic()}}
+};
+window.addEventListener('pagehide',stopMic);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic();else request()});
+let seed=914;
+function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const stars=Array.from({length:7800},(_,i)=>{
+  const r=random()**.75;
+  return [r,i%4*Math.PI/2+random()**2*1.4+5*r,(random()+random()-1)*(.14+r*.17),random()];
+});
+function glow(x,y,r,color){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+}
+let strength=0;
+function galaxy(w,h){
+  let v=$('power').value/100;
+  if(session?.buffer){
+    const {buffer,analyser}=session;
+    analyser.getByteTimeDomainData(buffer);
+    const rms=Math.sqrt(buffer.reduce((s,x)=>s+(x-128)**2,0)/buffer.length);
+    strength=.7*strength+.3*Math.min(1,rms/15);
+    v=.12+strength*.88;
+  }
+  const size=Math.min(w*.45,h*.68)*(.7+.42*v);
+  ctx.translate(w*.5,h*.49);
+  ctx.rotate(-.34);
+  ctx.globalCompositeOperation='lighter';
+  glow(0,0,size*.7,'#315db899');
+  ctx.save();ctx.scale(1,.42);glow(0,0,size,'#234979aa');ctx.restore();
+  const colors=['#8fc2ff99','#809dff88','#c4e7ffb8','#fad5a888','#ffe0b6ee'];
+  for(const [r,a,z,q] of stars){
+    const t=a+time*(.09+.15*(1-r))+v*1.8*r;
+    const x=size*r*Math.cos(t),y=size*(r*Math.sin(t)*.46+z*(.38+v*.45));
+    ctx.fillStyle=colors[r<.28||q>.87?4:Math.floor(q*4)];
+    const d=.45+q*q*1.35;
+    ctx.fillRect(x,y,d,d);
+    if(q>.993)glow(x,y,6,'#ffcf8899');
+  }
+  glow(0,0,size*.26,'#ffb96ccc');glow(0,0,size*.08,'#fff1cc');
+}
+function anatomy(w,h){
+  const scale=Math.min(h*.52,w*.44),cx=w*.42;
+  if(bodyData){
+    ctx.fillStyle='#9bdfff85';
+    for(let i=0;i<192000;i+=8){
+      const x=bodyData.getInt16(i,true),y=bodyData.getInt16(i+2,true);
+      ctx.fillRect(cx+x*scale/32000,h/2-y*scale/32000,1.15,1.15);
+    }
+  }else{
+    ctx.strokeStyle='#9cc9e2';ctx.lineWidth=scale*.11;ctx.lineCap='round';
+    ctx.beginPath();
+    for(const sign of [-1,1]){
+      ctx.moveTo(cx,h/2-.7*scale);ctx.lineTo(cx,h/2);
+      ctx.lineTo(cx+sign*.09*scale,h/2+.83*scale);
+      ctx.moveTo(cx,h/2-.5*scale);ctx.lineTo(cx+sign*.18*scale,h/2-.5*scale);
+      ctx.lineTo(cx+sign*.29*scale,h/2);
+    }
+    ctx.stroke();
+  }
+  [[.19,.5],[.29,.01],[.1,-.41]].forEach(([x,y],i)=>{
+    const px=cx+x*scale,py=h/2-y*scale;
+    pins[i].style.cssText='left:66%;top:'+py+'px;--line:'+(w*.66-px)+'px';
+    if(pin===i)glow(px,py,24+5*Math.sin(time*2),'#ffb87aaa');
+  });
+}
+function landscape(w,h){
+  glow(w*.72,h*.52,w*.27,'#ffcb9277');
+  ctx.fillStyle='#ffe3b9';ctx.beginPath();ctx.arc(w*.72,h*.55,h*.06,0,7);ctx.fill();
+  for(let j=0;j<7;j++){
+    ctx.beginPath();ctx.moveTo(0,h);
+    for(let x=0;x<=w;x++){
+      const t=x/w*10+j*8+leaf*4+.18*Math.sin(time*.35+j);
+      ctx.lineTo(x,h*(.59+j*.055+.065*Math.sin(t)+.023*Math.cos(t*2.2)+.008*Math.sin(t*8)+.003*Math.sin(t*30)));
+    }
+    ctx.lineTo(w,h);ctx.fillStyle='hsl(211 36% '+(50-6*j)+'%)';ctx.fill();
+  }
+}
+function draw(){
+  if(!ctx)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  if(!w||!h)return;
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+  }
+  ctx.save();ctx.scale(d,d);ctx.clearRect(0,0,w,h);
+  if(current===0)galaxy(w,h-72);
+  else if(current===1)anatomy(w,h-84);
+  else if(current===3)landscape(w,h);
+  else glow(w/2,h/2,w*.48,'#4b88cc55');
+  ctx.restore();
+}
+function request(){
+  if(!frame&&animate&&inView&&!document.hidden&&[0,1,3].includes(current))frame=requestAnimationFrame(tick);
+}
+function tick(now){
+  frame=0;
+  if(now-last>=33){time+=Math.min(.05,(now-last)/1000);last=now;draw()}
+  request();
+}
+function motion(on){
+  animate=on;
+  if(!on){cancelAnimationFrame(frame);frame=0;stopMic()}
+  labels();request();
+}
+function select(i){
+  if(i!==current)stopMic();
+  current=i;
+  tabs.forEach((b,j)=>{
+    b.setAttribute('aria-pressed',i===j);
+    demos[j].hidden=i!==j;
+  });
+  const product=$(tabs[i].dataset.id);
+  $('edition').textContent=tr('Interactive preview','交互预览');
+  $('title').textContent=product.querySelector('h3').textContent;
+  $('description').textContent=(zh?cn:en)[i];
+  const link=document.querySelector('.jump'),open=product.querySelector('.open');
+  link.href=open.href;link.innerHTML=open.innerHTML;
+  $('fig').textContent='0'+(i+1)+' / 05';
+  $('motion').hidden=i===2||i===4;
+  if(i===1&&!bodyData)fetch('/body.bin').then(r=>r.ok?r.arrayBuffer():null).then(raw=>{
+    if(raw?.byteLength===320000){bodyData=new DataView(raw);draw()}
+  }).catch(()=>{});
+  micLabel();bodyLabel();quiz();verify();read();request();
+}
+if(ctx){
+  tabs.forEach((b,i)=>{
+    b.prepend($(b.dataset.id).querySelector('.seal').cloneNode(true));
+    b.querySelector('defs').remove();
+    b.onclick=()=>select(i);
+  });
+  for(const el of [canvas,$('switcher'),$('transport'),$('demos')])el.hidden=false;
+  document.querySelector('.orbit').hidden=true;
+  $('form').onclick=()=>select((current+1)%5);
+  $('motion').onclick=()=>motion(!animate);
+  $('power').oninput=draw;
+  reduced.addEventListener('change',()=>motion(!reduced.matches));
+  $('lang').addEventListener('click',()=>select(current));
+  if('ResizeObserver' in window)new ResizeObserver(draw).observe(canvas);
+  else window.addEventListener('resize',draw);
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
+    inView=e.isIntersecting;
+    if(!inView)stopMic();
+    request();
+  }).observe(canvas);
+  select(0);
+}
 </script>
 </body>
 </html>
