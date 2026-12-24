@@ -314,6 +314,8 @@ function place(e: PointerEvent) {
 }
 
 /* ---------- start ---------- */
+/** The still picture is on the page from the first paint. If the particles cannot be drawn, it simply stays. */
+function giveUp() { field = undefined; root.classList.add('still'); }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', measure);
 narrow.onchange = measure;
@@ -322,19 +324,22 @@ render();
 (async () => {
   const [bin] = await Promise.all([
     fetch(import.meta.env.BASE_URL + 'body.bin').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
-    document.fonts.load('40px Marcellus').catch(() => []),
+    // The font only shapes the invoice; never hold the picture back for it.
+    Promise.race([document.fonts.load('40px Marcellus').catch(() => []), new Promise((r) => setTimeout(r, 2500))]),
   ]);
   raw = bin;
   try {
     field = new Field(canvas, build(raw, 'Marcellus, serif'));
-    canvas.addEventListener('webglcontextlost', () => { field = undefined; root.classList.add('still'); });
+    canvas.addEventListener('webglcontextlost', giveUp);
   } catch (e) {
     console.warn(e);
-    root.classList.add('still');
+    giveUp();
     return;
   }
   measure();
   shown = at;
+  step(performance.now());
+  if (!field.painted()) { giveUp(); return; }
   new ResizeObserver(() => measure()).observe(document.querySelector('main')!);
   root.classList.add('ready');
 })();

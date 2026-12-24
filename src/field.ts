@@ -161,6 +161,16 @@ export class Field {
     this.px = Math.max(1.9, Math.min(w, h) / 330) * d;
   }
 
+  /** Reads back the frame just drawn. Some drivers accept everything and still draw nothing. */
+  painted(): boolean {
+    const { gl } = this, w = this.canvas.width, h = this.canvas.height;
+    const px = new Uint8Array(w * h * 4);
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    let lit = 0;
+    for (let i = 0; i < px.length; i += 4) if (px[i]! + px[i + 1]! + px[i + 2]! > 60) lit++;
+    return lit > 200;
+  }
+
   draw(f: Frame) {
     const { gl, u } = this;
     gl.uniform4iv(u.uForm!, f.form);
