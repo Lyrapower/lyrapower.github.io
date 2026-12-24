@@ -85,11 +85,56 @@ def exercise(browser, url, hold, stale):
     page.close()
 
 
+def interactions(browser, url):
+    page = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce", has_touch=True)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(url+"?v=5&lang=en")
+    page.wait_for_selector("html.ready #next")
+    assert page.locator("html.paused").count()
+    page.locator("#next").tap()
+    assert "Voice Garden" in page.locator("#figure").inner_text()
+    page.locator("#next").press("ArrowLeft")
+    assert "Ring Nebula" in page.locator("#figure").inner_text()
+    page.locator("#prev").tap()
+    assert "Tetrahedron" in page.locator("#figure").inner_text()
+    for lang in ["en","zh-CN"]:
+        assert page.locator("html").get_attribute("lang") == lang
+        for width,height in [(320,568),(390,844),(768,1024),(1360,840)]:
+            page.set_viewport_size(dict(width=width,height=height))
+            assert page.evaluate("""() => Array.from(document.querySelectorAll('header a,header button,.orbit button,.index a,h1')).every(e=>{
+              const r=e.getBoundingClientRect(); return r.left>=-1 && r.right<=innerWidth+1
+            })"""), (width,lang)
+        page.locator("#lang").click()
+    page.locator('#tamper').click()
+    page.wait_for_selector('#hash.bad')
+    page.locator('#tamper').click()
+    page.wait_for_selector('#hash:not(.bad)')
+    page.locator('#minus').click()
+    assert '20 sites' in page.locator('#sites').inner_text()
+    assert not errors, errors
+    page.close()
+    for failing in ['webgl','geometry']:
+        page=browser.new_page()
+        if failing=='geometry':
+            page.route("**/body.bin", lambda r:r.abort())
+        else:
+            page.add_init_script("""const get=HTMLCanvasElement.prototype.getContext;
+              HTMLCanvasElement.prototype.getContext=function(k,...a){return k.startsWith('webgl')?null:get.call(this,k,...a)}""")
+        page.goto(url)
+        page.wait_for_selector(".fallback")
+        assert not page.locator("#play").is_visible()
+        assert page.locator("#work .links a").first.is_visible()
+        page.close()
+    print("Preview, keyboard, touch, layout, handoff, lattice and fallback checks passed")
+
+
 if __name__ == "__main__":
     handler = functools.partial(Static, directory=os.getenv("SITE_DIST", "dist"))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as p:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"), args=["--mute-audio"])
+        interactions(browser, "http://127.0.0.1:%d/" % server.server_port)
         for stage in ("decodeAudioData", "resume"):
             for action in ("resolve", "reject", "stop", "hide"):
                 exercise(browser, "http://127.0.0.1:%d/" % server.server_port, stage, action)
