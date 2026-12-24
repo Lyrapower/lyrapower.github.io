@@ -27,6 +27,7 @@ let layers = 5, bones = false, edited = false, playing = false, moving = !reduce
 const show = { bone: 0, edit: 0, layers: 5 };
 
 function render() {
+  caption();
   root.lang = zhOn ? 'zh-CN' : 'en';
   document.title = zhOn ? 'Lyra Wang：独立研究与开源软件' : 'Lyra Wang: independent research and open-source software';
   for (const n of nodes) n.innerHTML = t(n.dataset.t!);
@@ -85,6 +86,12 @@ let level = 0, bass = 0;
 // Decoding and resume cannot be aborted. Each play owns a distinct signal,
 // even when a later click has already changed playing back to true.
 let playback: AbortController | undefined;
+const volume = $<HTMLInputElement>('volume');
+let gain: GainNode | undefined;
+const amplitude = () => (volume.valueAsNumber / 100) ** 2;
+volume.oninput = () => {
+  if (ctx && gain) gain.gain.setTargetAtTime(amplitude(), ctx.currentTime, 0.018);
+};
 $('play').onclick = async () => {
   if (playing) { stopSound(); return; }
   playback = new AbortController();
@@ -106,7 +113,8 @@ $('play').onclick = async () => {
     }
     if (!analyser) {
       const node = new AnalyserNode(ctx, { fftSize: 512, smoothingTimeConstant: 0.72 });
-      node.connect(ctx.destination);
+      gain = new GainNode(ctx, { gain: amplitude() });
+      node.connect(gain).connect(ctx.destination);
       analyser = node;
     }
     src = new AudioBufferSourceNode(ctx, { buffer: track, loop: true });
@@ -132,15 +140,25 @@ function stopSound() {
   render();
 }
 window.addEventListener('pagehide', () => { if (playing) stopSound(); });
-function listen() {
+function listen(dt: number) {
   let l = 0, b = 0;
   if (src && analyser) {
     analyser.getByteFrequencyData(bins);
-    for (let i = 1; i < 120; i++) { l += bins[i]!; if (i < 7) b += bins[i]!; }
-    l /= 119 * 255; b /= 6 * 255;
+    // Spectral energy in Hz rather than fixed bins across devices.
+    const hz = analyser.context.sampleRate / analyser.fftSize;
+    const rms = (upper: number) => {
+      const n = Math.max(1, Math.min(bins.length - 1, Math.floor(upper / hz)));
+      let energy = 0;
+      for (let i = 1; i <= n; i++) energy += bins[i]! ** 2;
+      return Math.sqrt(energy / n) / 255;
+    };
+    l = Math.min(1, rms(9600) * 1.35);
+    b = Math.max(0, rms(260) - 0.38) * 1.5;
   }
-  level += (Math.min(1, l * 1.5) - level) * 0.25;
-  bass += (Math.max(0, b - 0.42) * 1.5 - bass) * 0.3;
+  const follow = (prev: number, next: number) =>
+    prev + (next - prev) * (1 - Math.exp(-dt / (next > prev ? 0.035 : 0.19)));
+  level = follow(level, l);
+  bass = follow(bass, b);
 }
 
 /* ---------- field ---------- */
@@ -178,6 +196,7 @@ function measure() {
 function onScroll() {
   at = stage(scrollY, centres);
   root.classList.toggle('past', scrollY > innerHeight * 0.5);
+  if (playing && Math.abs(at - 1) > 0.6) stopSound();
   const near = Math.round(at);
   for (const a of document.querySelectorAll('nav a')) {
     const h = a.getAttribute('href');
@@ -205,7 +224,7 @@ const altOf = (k: keyof typeof F): [number, number] => (k === 'skin' ? [F.bone, 
 /* ---------- the first screen: each line of the index shows its own formation ---------- */
 const rows = [...document.querySelectorAll<HTMLAnchorElement>('[data-peek]')];
 const tour: (keyof typeof F)[] = ['ring', ...rows.map((a) => a.dataset.peek as keyof typeof F)];
-const DWELL = 4.6;
+const DWELL = 6;
 /** `front` is what the first screen shows now, `behind` what it is leaving, `turned` how far along the change is. */
 let front: keyof typeof F = 'ring', behind: keyof typeof F = 'ring', turned = 1, wait = 0, held = false;
 function peek(k: keyof typeof F) {
@@ -214,10 +233,32 @@ function peek(k: keyof typeof F) {
   // Changing course halfway: go on from whichever shape is closer to what is on screen.
   if (turned > 0.5) behind = front;
   front = k;
+  caption();
   turned = behind === k ? 1 : 0;
   for (const a of rows) a.classList.toggle('on', a.dataset.peek === k);
   kick();
 }
+function caption() {
+  const i = tour.indexOf(front);
+  const names = zhOn ? ['环状星云', '声音花园', '人体地图', '文件交接', '四面体'] :
+    ['Ring Nebula', 'Voice Garden', 'RELAE', 'Contract Gate', 'Tetrahedron'];
+  $('figure').textContent = `0${i + 1} / 05  ·  ${names[i]}`;
+  $('prev').setAttribute('aria-label', zhOn ? '上一个预览' : 'Previous preview');
+  $('next').setAttribute('aria-label', zhOn ? '下一个预览' : 'Next preview');
+  $('figure').dataset.hint = zhOn ? '拖动旋转' : 'Drag to rotate';
+  $('figure').setAttribute('aria-live', moving ? 'off' : 'polite');
+}
+function cycle(delta: number) {
+  peek(tour[(tour.indexOf(front) + delta + tour.length) % tour.length]!);
+}
+$('prev').onclick = () => cycle(-1);
+$('next').onclick = () => cycle(1);
+document.querySelector('.orbit')!.addEventListener('keydown', (event) => {
+  if (event instanceof KeyboardEvent && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    event.preventDefault();
+    cycle(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
 for (const a of rows) {
   const hold = () => { held = true; peek(a.dataset.peek as keyof typeof F); };
   const free = () => { held = false; wait = 0; };
@@ -250,12 +291,12 @@ function layout(): { off: [number, number]; scale: number } {
 function step(now: number) {
   raf = 0;
   if (!field) return;
-  const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0.016));
   last = now;
   if (moving) time += dt;
-  const ease = reduce.matches ? 1 : 1 - Math.exp(-dt * 7);
+  const ease = !moving ? 1 : 1 - Math.exp(-dt * 7);
   if (turned < 1) {
-    turned = reduce.matches ? 1 : Math.min(1, turned + dt / (at > 0.02 ? 0.35 : 1.5));
+    turned = !moving ? 1 : Math.min(1, turned + dt / (at > 0.02 ? 0.35 : 1.5));
     if (turned < 1) shown = Math.min(shown, 1e-4); // finish this change before the scroll takes over
   }
   if (turned === 1) shown += (at - shown) * ease;
@@ -263,14 +304,18 @@ function step(now: number) {
     wait += dt;
     if (wait > DWELL) peek(tour[(tour.indexOf(front) + 1) % tour.length]!);
   }
-  root.style.setProperty('--wait', String(held || !moving ? 1 : Math.min(1, wait / DWELL)));
-  show.bone += ((bones ? 1 : 0) - show.bone) * (reduce.matches ? 1 : 1 - Math.exp(-dt * 3.2));
-  show.edit += ((edited ? 1 : 0) - show.edit) * (reduce.matches ? 1 : 1 - Math.exp(-dt * 4));
-  show.layers += (layers - show.layers) * (reduce.matches ? 1 : 1 - Math.exp(-dt * 5));
+  if (at < 0.02 && front !== 'ring') {
+    const progress = held || !moving ? 1 : Math.min(1, wait / DWELL);
+    $('index').style.setProperty('--wait', progress.toFixed(3));
+  }
+  show.bone += ((bones ? 1 : 0) - show.bone) * (!moving ? 1 : 1 - Math.exp(-dt * 3.2));
+  show.edit += ((edited ? 1 : 0) - show.edit) * (!moving ? 1 : 1 - Math.exp(-dt * 4));
+  show.layers += (layers - show.layers) * (!moving ? 1 : 1 - Math.exp(-dt * 5));
   hover += (hoverTo - hover) * (1 - Math.exp(-dt * 6));
-  if (!dragging) { dragYaw += spin * dt; spin *= Math.exp(-dt * 2.6); dragPitch *= Math.exp(-dt * 0.9); }
+  if (!moving) { spin = 0; hoverTo = hover = 0; }
+  if (!dragging && moving) { dragYaw += spin * dt; spin *= Math.exp(-dt * 2.6); dragPitch *= Math.exp(-dt * 0.9); }
   if (mark[3] >= 0) mark[3] += dt;
-  listen();
+  listen(dt);
   if (playing && Math.abs(at - 1) > 0.6) stopSound();
   const i = Math.min(5, Math.floor(shown + 1e-3)), j = Math.min(5, i + 1);
   const turning = i === 0 && turned < 1;
@@ -280,14 +325,14 @@ function step(now: number) {
   const f: Frame = {
     form: [F[a], x[0], F[b], y[0]], alt: [x[1] < 0.004 ? 0 : x[1], y[1] < 0.004 ? 0 : y[1]],
     mix: turning ? turned : Math.max(0, Math.min(1, shown - i)) < 0.002 ? 0 : shown - i,
-    time, level, bass, layers: show.layers, drift: reduce.matches ? 0 : 1, scale, hover: a === 'skin' ? hover * 0.25 : a === 'page' ? hover * 0.5 : hover,
+    time, level: moving ? level : 0, bass: moving ? bass : 0, layers: show.layers, drift: reduce.matches ? 0 : 1, scale, hover: a === 'skin' ? hover * 0.25 : a === 'page' ? hover * 0.5 : hover,
     ra: pose(a), rb: pose(b), off, pointer, mark, count: narrow.matches ? 34000 : N,
     // The ring is small on a phone, so its particles crowd together and need less light.
     gain: narrow.matches ? 1.25 - 0.62 * ((a === 'ring' ? 1 - part : 0) + (b === 'ring' ? part : 0)) : 1,
   };
   field.draw(f);
   const settled = Math.abs(at - shown) + Math.abs((bones ? 1 : 0) - show.bone) + Math.abs((edited ? 1 : 0) - show.edit) + Math.abs(layers - show.layers) < 0.003;
-  if (moving || playing || !settled || turned < 1 || Math.abs(spin) > 0.01 || dragging || Math.abs(hoverTo - hover) > 0.01) kick();
+  if (moving || !settled || turned < 1) kick();
 }
 function kick() {
   if (!raf && field && !document.hidden) raf = requestAnimationFrame(step);
@@ -301,11 +346,12 @@ const toView = (e: PointerEvent) => {
   pointer[1] = 1 - (e.clientY / canvas.clientHeight) * 2;
 };
 addEventListener('pointerdown', (e) => {
-  if (!free(e) || e.button) return;
+  if (!e.isPrimary || !free(e) || e.button) return;
   dragging = true; moved = 0; px = e.clientX; py = e.clientY; spin = 0; lastMove = e.timeStamp;
   kick();
 });
 addEventListener('pointermove', (e) => {
+  if (!e.isPrimary) return;
   toView(e);
   hoverTo = e.pointerType === 'mouse' && free(e) && moving ? 1 : 0;
   if (dragging) {
@@ -320,6 +366,7 @@ addEventListener('pointermove', (e) => {
   kick();
 }, { passive: false });
 const end = (e: PointerEvent) => {
+  if (!e.isPrimary) return;
   if (dragging && e.type === 'pointerup' && moved < 8 && Math.abs(at - 2) < 0.35) place(e);
   if (e.timeStamp - lastMove > 80) spin = 0;
   dragging = false;
@@ -357,19 +404,23 @@ function place(e: PointerEvent) {
 
 /* ---------- start ---------- */
 /** The still picture is on the page from the first paint. If the particles cannot be drawn, it simply stays. */
-function giveUp() { field = undefined; root.classList.add('still'); }
+function giveUp() { if (playing) stopSound(); field = undefined; root.classList.add('still'); }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', measure);
 narrow.onchange = measure;
 document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stopSound(); last = performance.now(); kick(); });
 render();
 (async () => {
+  const assets = new AbortController();
+  const limit = setTimeout(() => assets.abort(), 8000);
   const [bin] = await Promise.all([
-    fetch(import.meta.env.BASE_URL + 'body.bin').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
+    fetch(import.meta.env.BASE_URL + 'body.bin', { signal: assets.signal }).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
     // The font only shapes the invoice; never hold the picture back for it.
     Promise.race([document.fonts.load('40px Marcellus').catch(() => []), new Promise((r) => setTimeout(r, 2500))]),
   ]);
+  clearTimeout(limit);
   raw = bin;
+  if (!raw) { giveUp(); return; }
   try {
     field = new Field(canvas, build(raw, 'Marcellus, serif'));
     canvas.addEventListener('webglcontextlost', giveUp);
@@ -384,4 +435,5 @@ render();
   if (!field.painted()) { giveUp(); return; }
   new ResizeObserver(() => measure()).observe(document.querySelector('main')!);
   root.classList.add('ready');
+  measure();
 })();

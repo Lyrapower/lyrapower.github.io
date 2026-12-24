@@ -112,3 +112,47 @@ html:lang(zh) body{line-height:1.8}
 @media(max-height:600px) and (max-width:820px){.hero .lead{display:none}.index a{padding:8px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(forced-colors:active){.primary{border:1px solid}}
+
+/* A small, keyboard-operable plate below the live illustration. */
+.hero h1{font-size:clamp(32px,4.05vw,64px);line-height:1.13;letter-spacing:-.038em}
+.hero h1 em{font-style:normal;color:var(--champagne)}
+.kicker,.fallback{display:flex;align-items:center;gap:12px;font:550 11px/1.5 var(--text);letter-spacing:.19em;text-transform:uppercase;color:#c1bdf5;margin-bottom:20px}
+.kicker:before{content:'';width:32px;height:1px;background:currentColor}
+.fallback,.still .kicker,.still .sound,.orbit{display:none}
+.still .fallback{display:flex;letter-spacing:.05em}
+.still .scene{min-height:100svh}
+html:not(.still) .orbit{display:flex;visibility:hidden}
+html.ready:not(.still) .orbit{visibility:visible}
+#figure:after{content:attr(data-hint);display:block;color:#b1adc7;font:400 12px/1.45 var(--text);letter-spacing:.02em}
+@media(min-width:821px){.hero .copy{max-width:min(41%,540px)}}
+.orbit{position:absolute;left:calc(70vw - var(--gut));transform:translateX(-50%);bottom:4svh;align-items:center;gap:12px;white-space:nowrap;color:#e6dfeb;font-size:13px;letter-spacing:.05em}
+.orbit button{border:1px solid #e9d7ff42;width:44px;height:44px;border-radius:50%;background:#0e0c1a8a;color:var(--champagne);cursor:pointer;font-size:19px;transition:background .22s,border-color .22s}
+.orbit button:hover,.orbit button:focus-visible{border-color:var(--champagne);background:#362b38}
+#figure{min-width:180px;text-align:center;font-variant-numeric:tabular-nums}
+.index a{align-items:center;gap:14px;min-height:46px}
+.index b{transition:transform .32s}
+.index a:is(:hover,:focus-visible) b{transform:translateX(4px)}
+.index a:after{content:'↘';color:var(--champagne);font:16px var(--text)}
+.index span{margin-left:auto;color:#b3afc6}
+.index a.on b{color:var(--champagne)}
+.copy .sound{align-items:center;gap:12px 18px;flex-wrap:wrap}
+html:not(.still) .sound,.sound label{display:flex}
+.sound label{align-items:center;gap:10px;font-size:14px}
+.sound input{width:94px;height:44px;margin:0;cursor:pointer;accent-color:var(--champagne)}
+body{touch-action:pan-y pinch-zoom}
+#motion{width:44px;height:44px;display:grid;place-items:center}
+.still #motion{display:none}
+@media(max-width:820px){
+  .hero h1{font-size:clamp(32px,9.6vw,48px)}
+  .hero .copy{padding-top:84px}
+  .kicker{display:none}
+  .orbit{position:static;transform:none;align-self:center;margin:0 0 18px;gap:6px}
+  .index a{gap:8px}.index b{font-size:clamp(15px,4.5vw,19px)}
+  .index span{font-size:clamp(12px,3.3vw,14px)}
+  .copy .sound{gap:4px 14px}
+  #motion{margin:0 -10px}
+}
+@media(max-width:480px){.brand{gap:7px;font-size:17px}nav{gap:13px}}
+@media(max-width:360px){nav{gap:10px;font-size:13px}.index a:after{display:none}.index span{max-width:44%}}
+@media(max-height:710px) and (max-width:820px){.hero .lead{display:none}.orbit{margin-bottom:8px}.index a{padding:6px 0}}
+@media(prefers-reduced-motion:reduce){.index a:is(:hover,:focus-visible) b{transform:none}}
