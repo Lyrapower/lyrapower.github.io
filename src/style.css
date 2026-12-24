@@ -60,6 +60,8 @@ h2{font-size:clamp(33px,3.35vw,56px);line-height:1.13;letter-spacing:-.012em}
 .more ul{list-style:none;margin-top:46px;display:grid;grid-template-columns:7fr 5fr;gap:58px clamp(24px,3.4vw,60px)}
 .more li:nth-child(4n+2),.more li:nth-child(4n+3){align-self:end}
 .more li:nth-child(3){order:4}.more li:nth-child(4){order:3}.more li:nth-child(4){grid-column:2}.more li:nth-child(3){grid-column:1;grid-row:2}
+.more .read{margin-top:58px;color:var(--soft)}
+.more .read a{display:inline;text-decoration:underline;text-decoration-color:#ffffff4d}
 .more a{display:block;text-decoration:none}
 .more img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:#10122299;filter:saturate(.86) brightness(.86);transition:filter .35s}
 .more a:hover img{filter:none}

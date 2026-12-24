@@ -24,7 +24,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: test -s dist/index.html && test -s dist/body.bin && test -s dist/demo-track.mp3
+      - run: test -s dist/index.html && test -s dist/body.bin && test -s dist/demo-track.mp3 && test -s dist/classics/daodejing/8/index.html && test -s dist/classics/card.jpg
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
