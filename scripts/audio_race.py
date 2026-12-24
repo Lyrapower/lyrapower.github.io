@@ -142,6 +142,9 @@ def check_catalog(browser, base):
         for width, height in [(320, 568), (390, 844), (768, 1024), (1440, 900)]:
             page.set_viewport_size(dict(width=width, height=height))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            for i in (1, 2, 3, 4, 0):
+                page.locator('#switcher button').nth(i).tap()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.wait_for_function("""() => {
               const c = document.querySelector('canvas');
               if (c.width !== Math.round(c.clientWidth * devicePixelRatio)) return false;
@@ -149,10 +152,77 @@ def check_catalog(browser, base):
               return new Uint32Array(data.buffer).some(value => value !== 0);
             }""")
         page.locator('#lang').tap()
-    for index in (2, 3, 1):
+    for index in (2, 3, 4, 5, 1):
         page.locator('#form').press('Enter')
         assert page.locator('#fig').inner_text().startswith('0' + str(index))
-    page.locator('.jump').click()
+    tabs = page.locator('#switcher button')
+    for i in range(5):
+        tabs.nth(i).tap()
+        product = tabs.nth(i).get_attribute('data-id')
+        assert page.locator('.jump').get_attribute('href') == page.locator('#' + product + ' .open').get_attribute('href')
+        assert page.locator('#demos > section:visible').count() == 1
+    page.locator('#change').tap()
+    assert 'changed' in page.locator('#verdict').inner_text()
+    page.locator('#restore').tap()
+    assert 'match' in page.locator('#verdict').inner_text()
+    page.locator('#amount').fill('1,280.00 ')
+    assert 'changed' in page.locator('#verdict').inner_text()
+    tabs.nth(3).tap()
+    page.locator('#next').tap()
+    assert '万物' in page.locator('#quote').inner_text()
+    tabs.nth(2).tap()
+    page.locator('#answers button').first.tap()
+    assert 'Try again' in page.locator('#reason').inner_text()
+    page.locator('#answers button').nth(1).tap()
+    assert 'Correct' in page.locator('#reason').inner_text()
+    tabs.nth(1).tap()
+    page.locator('#pins button').last.tap()
+    page.locator('#level').fill('8')
+    assert 'Knee · 8/10' in page.locator('#pain').inner_text()
+    tabs.nth(0).tap()
+    before = page.locator('canvas').evaluate('c => c.toDataURL()')
+    page.locator('#power').fill('95')
+    assert before != page.locator('canvas').evaluate('c => c.toDataURL()')
+    # A permission grant after a switch must never revive the microphone.
+    page.evaluate("""() => {
+      navigator.mediaDevices.getUserMedia = () => new Promise(resolve => {
+        window.grant = () => resolve({getTracks:()=>[{stop(){window.released=true}}]})
+      })
+    }""")
+    page.locator('#mic').tap()
+    page.wait_for_function('!!window.grant')
+    tabs.nth(4).tap()
+    page.evaluate('grant()')
+    page.wait_for_function('window.released')
+    tabs.nth(0).tap()
+    page.evaluate("navigator.mediaDevices.getUserMedia = async () => { throw Error('denied') }; void 0")
+    page.locator('#mic').tap()
+    page.wait_for_function("document.querySelector('#signal').textContent.includes('unavailable')")
+    assert page.locator('#power').is_enabled()
+    # A real silent MediaStream exercises the browser graph without hardware.
+    page.evaluate("""() => {
+      window.fixture = new AudioContext()
+      navigator.mediaDevices.getUserMedia = async () => {
+        const stream = fixture.createMediaStreamDestination().stream
+        window.track = stream.getAudioTracks()[0]
+        return stream
+      }
+    }""")
+    for action in ('stop', 'switch', 'hide'):
+        page.locator('#mic').tap()
+        page.wait_for_function("document.querySelector('#signal').textContent.includes('Live')")
+        assert page.evaluate("track.readyState === 'live'")
+        if action == 'stop':
+            page.locator('#mic').tap()
+        elif action == 'switch':
+            tabs.nth(3).tap()
+        else:
+            page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+        assert page.evaluate("track.readyState === 'ended'")
+        tabs.nth(0).tap()
+        assert page.locator('#power').is_enabled()
+    page.evaluate('fixture.close()')
+    page.locator('nav a[href="#products"]').click()
     assert page.url.endswith('#products')
     assert not errors, errors
     page.close()
