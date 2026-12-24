@@ -82,37 +82,56 @@ reduce.onchange = () => { moving = !reduce.matches; render(); kick(); };
 let ctx: AudioContext | undefined, analyser: AnalyserNode | undefined, src: AudioBufferSourceNode | undefined, track: AudioBuffer | undefined;
 const bins = new Uint8Array(256);
 let level = 0, bass = 0;
+// Decoding and resume cannot be aborted. Each play owns a distinct signal,
+// even when a later click has already changed playing back to true.
+let playback: AbortController | undefined;
 $('play').onclick = async () => {
   if (playing) { stopSound(); return; }
+  playback = new AbortController();
+  const { signal } = playback;
   playing = true;
   render();
   try {
     ctx ??= new AudioContext();
     await ctx.resume();
+    if (signal.aborted) return;
     if (!track) {
-      const r = await fetch(import.meta.env.BASE_URL + 'demo-track.mp3');
-      if (!r.ok) throw new Error(String(r.status));
-      track = await ctx.decodeAudioData(await r.arrayBuffer());
+      const response = await fetch(import.meta.env.BASE_URL + 'demo-track.mp3', { signal });
+      if (!response.ok) throw new Error(String(response.status));
+      const bytes = await response.arrayBuffer();
+      if (signal.aborted) return;
+      const decoded = await ctx.decodeAudioData(bytes);
+      if (signal.aborted) return;
+      track = decoded;
     }
-    if (!playing) return;
-    analyser ??= new AnalyserNode(ctx, { fftSize: 512, smoothingTimeConstant: 0.72 });
+    if (!analyser) {
+      const node = new AnalyserNode(ctx, { fftSize: 512, smoothingTimeConstant: 0.72 });
+      node.connect(ctx.destination);
+      analyser = node;
+    }
     src = new AudioBufferSourceNode(ctx, { buffer: track, loop: true });
-    src.connect(analyser).connect(ctx.destination);
+    src.connect(analyser);
     src.start();
     kick();
   } catch {
-    playing = false;
-    render();
+    if (signal.aborted) return;
+    stopSound();
     $('play').textContent = t('audio');
   }
 };
 function stopSound() {
   playing = false;
-  src?.stop();
-  src?.disconnect();
+  playback?.abort();
+  playback = undefined;
+  const old = src;
   src = undefined;
+  if (old) {
+    try { old.stop(); } catch { /* start may have failed */ }
+    old.disconnect();
+  }
   render();
 }
+window.addEventListener('pagehide', () => { if (playing) stopSound(); });
 function listen() {
   let l = 0, b = 0;
   if (src && analyser) {
