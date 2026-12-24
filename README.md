@@ -32,3 +32,15 @@ npm test
 ## License
 
 Code: [MIT](LICENSE). The body points come from Z-Anatomy and BodyParts3D and are CC BY-SA 4.0. Fonts and other credits are in [NOTICE.txt](public/NOTICE.txt).
+
+### Playback cancellation regression
+
+After building, install Python Playwright and its Chromium browser and run
+`python3 scripts/audio_race.py`. Set `CHROMIUM_PATH` to use a local Chromium
+binary or `SITE_DIST` to test a different build. The test replaces the track
+with a silent WAV and delays native resume or decode completion. It checks
+rapid replay, stale rejection, explicit stop and page hide. It counts actual
+source starts, ended events and connections. Before the fix, replay during
+decode started two sources and left one connected after stop. The expected
+peak is one, with zero active or connected sources after stop. This does
+not establish physical speaker output or iOS Safari behavior.
