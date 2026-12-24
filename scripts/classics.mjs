@@ -104,7 +104,7 @@ ${sound ? `<div class="sound">${sound}</div>` : ''}
   put('/classics/', shell({ path: '/classics/', title: '古籍原文：道德经、孙子兵法、庄子、周易 | Chinese classics, bilingual', desc: '道德经、孙子兵法、庄子、周易四部古籍全文，三部附公版英译，可以听朗读。Four Chinese classics in full, three with public-domain English translations.', crumbs: [['Lyra Wang', '/'], home],
     body: `<main class="toc"><h1>古籍原文</h1><p class="lead">四部书，一章一页。</p><p class="lead" lang="en">Four classics, one chapter to a page.</p><ul class="books">${BOOKS.map((b) => `<li><a href="/classics/${b.slug}/"><b>${b.zh}</b><span lang="en">${b.en}</span></a><p>${b.about}</p></li>`).join('')}</ul></main>` }));
   for (const f of ['style.css', 'card.jpg']) copyFileSync(`data/classics/${f}`, join(dir, 'classics', f));
-  const works = ['/', '/bodymap/', '/voice-garden/', '/Lyrapower/', '/Lyrapower/mangxingji/', '/Lyrapower/how-python-runs/', '/Lyrapower/earth-online-guide/', '/Lyrapower/night-shift/'];
+  const works = ['/', '/bodymap/', '/voice-garden/', '/Lyrapower/', '/Lyrapower/mangxingji/', '/Lyrapower/how-python-runs/', '/Lyrapower/earth-online-guide/', '/Lyrapower/night-shift/', '/lyrapower-software/'];
   const all = [...works, ...urls].map((u) => SITE + u);
   writeFileSync(join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   return all;
