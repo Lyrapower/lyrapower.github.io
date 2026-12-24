@@ -129,11 +129,51 @@ def interactions(browser, url):
     print("Preview, keyboard, touch, layout, handoff, lattice and fallback checks passed")
 
 
+def check_catalog(browser, base):
+    url = base + 'lyrapower-software/?lang=en'
+    page = browser.new_page(reduced_motion='reduce', has_touch=True)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.goto(url)
+    assert page.locator('article').count() == 5
+    assert page.locator('#motion').get_attribute('aria-label') == 'Resume motion'
+    for lang in ('en', 'zh'):
+        assert page.locator('html').get_attribute('lang') == lang
+        for width, height in [(320, 568), (390, 844), (768, 1024), (1440, 900)]:
+            page.set_viewport_size(dict(width=width, height=height))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.wait_for_function("""() => {
+              const c = document.querySelector('canvas');
+              if (c.width !== Math.round(c.clientWidth * devicePixelRatio)) return false;
+              const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+              return new Uint32Array(data.buffer).some(value => value !== 0);
+            }""")
+        page.locator('#lang').tap()
+    for index in (2, 3, 1):
+        page.locator('#form').press('Enter')
+        assert page.locator('#fig').inner_text().startswith('0' + str(index))
+    page.locator('.jump').click()
+    assert page.url.endswith('#products')
+    assert not errors, errors
+    page.close()
+    for mode in ('static', 'no-canvas'):
+        fallback = browser.new_page(java_script_enabled=mode != 'static')
+        if mode == 'no-canvas':
+            fallback.add_init_script('HTMLCanvasElement.prototype.getContext = () => null')
+        fallback.goto(url)
+        assert fallback.locator('.orbit').is_visible()
+        assert fallback.locator('article a').count() == 10
+        assert not fallback.locator('#form').is_visible()
+        fallback.close()
+    print('Catalog layout, canvas, language, keyboard and fallback checks passed')
+
+
 if __name__ == "__main__":
     handler = functools.partial(Static, directory=os.getenv("SITE_DIST", "dist"))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as p:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"), args=["--mute-audio"])
+        check_catalog(browser, "http://127.0.0.1:%d/" % server.server_port)
         interactions(browser, "http://127.0.0.1:%d/" % server.server_port)
         for stage in ("decodeAudioData", "resume"):
             for action in ("resolve", "reject", "stop", "hide"):
