@@ -202,17 +202,46 @@ function pose(k: keyof typeof F): Mat3 {
 }
 const altOf = (k: keyof typeof F): [number, number] => (k === 'skin' ? [F.bone, show.bone] : k === 'page' ? [F.edited, show.edit] : [F[k], 0]);
 
+/* ---------- the first screen: each line of the index shows its own formation ---------- */
+const rows = [...document.querySelectorAll<HTMLAnchorElement>('[data-peek]')];
+const tour: (keyof typeof F)[] = ['ring', ...rows.map((a) => a.dataset.peek as keyof typeof F)];
+const DWELL = 4.6;
+/** `front` is what the first screen shows now, `behind` what it is leaving, `turned` how far along the change is. */
+let front: keyof typeof F = 'ring', behind: keyof typeof F = 'ring', turned = 1, wait = 0, held = false;
+function peek(k: keyof typeof F) {
+  wait = 0;
+  if (k === front) return;
+  // Changing course halfway: go on from whichever shape is closer to what is on screen.
+  if (turned > 0.5) behind = front;
+  front = k;
+  turned = behind === k ? 1 : 0;
+  for (const a of rows) a.classList.toggle('on', a.dataset.peek === k);
+  kick();
+}
+for (const a of rows) {
+  const hold = () => { held = true; peek(a.dataset.peek as keyof typeof F); };
+  const free = () => { held = false; wait = 0; };
+  a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(); });
+  a.addEventListener('pointerleave', free);
+  a.addEventListener('focus', () => { if (a.matches(':focus-visible')) hold(); });
+  a.addEventListener('blur', free);
+}
+const kindAt = (n: number) => (n === 0 ? front : kinds[n]!);
+
 function layout(): { off: [number, number]; scale: number } {
   const i = Math.min(5, Math.floor(shown)), f = shown - i;
   const aspect = field!.aspect;
   // Fraction of the view's half-height each formation should fill.
-  const size = (n: number) => {
-    const k = kinds[n]!;
+  const size = (n: number, k = kindAt(n)) => {
     const wide = { ring: 1.2, galaxy: 1.36, skin: 0.62, page: 1.24, lattice: 1.0, lyra: 0.95 } as Record<string, number>;
     const tall = { ring: 0.98, galaxy: 0.7, skin: 1.2, page: 0.86, lattice: 1.12, lyra: 1.16 } as Record<string, number>;
     const half = narrow.matches ? { x: aspect * 0.95, y: room[n]![1] * 0.98 } : { x: aspect * 0.5, y: 0.86 };
     return Math.min(half.x / wide[k]!, half.y / tall[k]!);
   };
+  if (i === 0 && f === 0 && turned < 1) {
+    const a = size(0, behind), b = size(0), m = turned * turned * (3 - 2 * turned);
+    return { scale: a + (b - a) * m, off: narrow.matches ? [0, room[0]![0]] : [0.4, 0] };
+  }
   const j = Math.min(5, i + 1), a = size(i), b = size(j);
   const m = f * f * (3 - 2 * f);
   return { scale: a + (b - a) * m, off: narrow.matches ? [0, room[i]![0] + (room[j]![0] - room[i]![0]) * m] : [0.4, 0] };
@@ -225,7 +254,16 @@ function step(now: number) {
   last = now;
   if (moving) time += dt;
   const ease = reduce.matches ? 1 : 1 - Math.exp(-dt * 7);
-  shown += (at - shown) * ease;
+  if (turned < 1) {
+    turned = reduce.matches ? 1 : Math.min(1, turned + dt / (at > 0.02 ? 0.35 : 1.5));
+    if (turned < 1) shown = Math.min(shown, 1e-4); // finish this change before the scroll takes over
+  }
+  if (turned === 1) shown += (at - shown) * ease;
+  if (at < 0.02 && turned === 1 && moving && !held && !dragging) {
+    wait += dt;
+    if (wait > DWELL) peek(tour[(tour.indexOf(front) + 1) % tour.length]!);
+  }
+  root.style.setProperty('--wait', String(held || !moving ? 1 : Math.min(1, wait / DWELL)));
   show.bone += ((bones ? 1 : 0) - show.bone) * (reduce.matches ? 1 : 1 - Math.exp(-dt * 3.2));
   show.edit += ((edited ? 1 : 0) - show.edit) * (reduce.matches ? 1 : 1 - Math.exp(-dt * 4));
   show.layers += (layers - show.layers) * (reduce.matches ? 1 : 1 - Math.exp(-dt * 5));
@@ -235,17 +273,21 @@ function step(now: number) {
   listen();
   if (playing && Math.abs(at - 1) > 0.6) stopSound();
   const i = Math.min(5, Math.floor(shown + 1e-3)), j = Math.min(5, i + 1);
-  const a = kinds[i]!, b = kinds[j]!, x = altOf(a), y = altOf(b);
+  const turning = i === 0 && turned < 1;
+  const a = turning ? behind : kindAt(i), b = turning ? front : kinds[j]!, x = altOf(a), y = altOf(b);
   const { off, scale } = layout();
+  const part = turning ? turned : Math.max(0, Math.min(1, shown - i));
   const f: Frame = {
     form: [F[a], x[0], F[b], y[0]], alt: [x[1] < 0.004 ? 0 : x[1], y[1] < 0.004 ? 0 : y[1]],
-    mix: Math.max(0, Math.min(1, shown - i)) < 0.002 ? 0 : shown - i,
+    mix: turning ? turned : Math.max(0, Math.min(1, shown - i)) < 0.002 ? 0 : shown - i,
     time, level, bass, layers: show.layers, drift: reduce.matches ? 0 : 1, scale, hover: a === 'skin' ? hover * 0.25 : a === 'page' ? hover * 0.5 : hover,
     ra: pose(a), rb: pose(b), off, pointer, mark, count: narrow.matches ? 34000 : N,
+    // The ring is small on a phone, so its particles crowd together and need less light.
+    gain: narrow.matches ? 1.25 - 0.62 * ((a === 'ring' ? 1 - part : 0) + (b === 'ring' ? part : 0)) : 1,
   };
   field.draw(f);
   const settled = Math.abs(at - shown) + Math.abs((bones ? 1 : 0) - show.bone) + Math.abs((edited ? 1 : 0) - show.edit) + Math.abs(layers - show.layers) < 0.003;
-  if (moving || playing || !settled || Math.abs(spin) > 0.01 || dragging || Math.abs(hoverTo - hover) > 0.01) kick();
+  if (moving || playing || !settled || turned < 1 || Math.abs(spin) > 0.01 || dragging || Math.abs(hoverTo - hover) > 0.01) kick();
 }
 function kick() {
   if (!raf && field && !document.hidden) raf = requestAnimationFrame(step);

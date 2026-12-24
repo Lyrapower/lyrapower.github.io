@@ -1,4 +1,4 @@
-import { F, FORMS, N, ROWS, W, type FormData } from './forms';
+import { F, FORMS, ROWS, W, type FormData } from './forms';
 
 const VERT = `#version 300 es
 precision highp float; precision highp sampler2D;
@@ -104,7 +104,7 @@ export interface Frame {
   ra: Mat3; rb: Mat3;
   off: [number, number]; pointer: [number, number];
   mark: [number, number, number, number];
-  count: number;
+  count: number; gain: number;
 }
 
 export class Field {
@@ -190,7 +190,7 @@ export class Field {
     gl.uniform2fv(u.uOff!, f.off);
     gl.uniform2fv(u.uPointer!, f.pointer);
     gl.uniform4fv(u.uMark!, f.mark);
-    gl.uniform1f(u.uGain!, f.count < N ? 1.25 : 1);
+    gl.uniform1f(u.uGain!, f.gain);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, f.count);
   }

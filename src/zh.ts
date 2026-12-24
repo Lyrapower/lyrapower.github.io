@@ -1,9 +1,9 @@
 export const zh: Record<string, string> = {
   skip: '跳到作品',
   'nav.work': '作品', 'nav.research': '研究', 'nav.about': '关于',
-  'hero.lead': '独立研究与开源软件。看得见，摸得着，也能自己动手验证。',
-  'hero.go': '从一片星系开始',
-  'hero.fine': '这是天琴座（Lyra）里的环状星云。拖一下可以转动它。',
+  'hero.h': '看得见，摸得着，<br>也能自己验证。',
+  'hero.lead': '我是 Lyra，做独立研究，也写开源软件。下面几件，在这一页就能动手试。',
+  'ix.vg': '出个声', 'ix.re': '指出哪里疼', 'ix.cg': '改掉一个数字', 'ix.dc': '叠出 35 个点',
   'vg.h': '出个声，看它变成星系。',
   'vg.p': 'Voice Garden 听你的麦克风或演示音轨，让十万个粒子跟着动。全部在浏览器里完成，声音不会上传。',
   'vg.play': '给这片粒子放段音乐', stop: '停止音乐', 'vg.open': '打开 Voice Garden', source: '源代码',
