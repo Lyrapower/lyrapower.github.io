@@ -5,19 +5,93 @@
 <meta name="google-site-verification" content="P_aW4KLgSLqq7q0THPTv_B6fOYaINDVcRVadIi6KaSc" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lyra Wang: independent research and open-source software</title>
-<meta name="description" content="Lyra Wang builds software you can see, touch and check for yourself: a galaxy that moves with sound, a 3D body for pain, a gate for AI agent handoffs, and a 35-site tetrahedron.">
+<meta name="description" content="Explore Lyra Wang’s interactive research and open-source projects. Try Voice Garden, RELAE, Contract Gate and a 35-site tetrahedron in your browser.">
 <link rel="canonical" href="https://lyrapower.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lyrapower.github.io/">
-<meta property="og:title" content="Lyra Wang">
-<meta property="og:description" content="Things you can see, touch, and check for yourself. Independent research and open-source software.">
+<meta property="og:title" content="Lyra Wang · One field, four experiments">
+<meta property="og:description" content="Explore sound, anatomy, AI verification and geometry in one interactive particle field.">
 <meta property="og:image" content="https://lyrapower.github.io/card.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Ring Nebula drawn in particles, beside the words: things you can see, touch, and check for yourself">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070812">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230c0d1c'/%3E%3Cpath d='M24 5Q25.6 22.4 43 24 25.6 25.6 24 43 22.4 25.6 5 24 22.4 22.4 24 5' fill='%23eecda0'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lyra Wang","alternateName":"Lyrapower","url":"https://lyrapower.github.io/","jobTitle":"Independent researcher and software developer","sameAs":["https://github.com/Lyrapower"]}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "url": "https://lyrapower.github.io/",
+      "name": "Lyra Wang · Interactive research and open-source software",
+      "mainEntity": {
+        "@id": "https://lyrapower.github.io/#lyra-wang"
+      },
+      "mentions": [
+        {
+          "@id": "https://lyrapower.github.io/#work"
+        },
+        {
+          "@id": "https://lyrapower.github.io/#relae"
+        },
+        {
+          "@id": "https://lyrapower.github.io/#gate"
+        },
+        {
+          "@id": "https://lyrapower.github.io/#research"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Lyra Wang",
+      "alternateName": "Lyrapower",
+      "url": "https://lyrapower.github.io/",
+      "jobTitle": "Independent researcher and software developer",
+      "sameAs": [
+        "https://github.com/Lyrapower"
+      ],
+      "@id": "https://lyrapower.github.io/#lyra-wang"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://lyrapower.github.io/#work",
+      "name": "Voice Garden",
+      "description": "A browser-based particle visualizer for microphone input and audio.",
+      "codeRepository": "https://github.com/Lyrapower/voice-garden",
+      "author": {
+        "@id": "https://lyrapower.github.io/#lyra-wang"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://lyrapower.github.io/#relae",
+      "name": "RELAE",
+      "description": "Mark symptoms on a 3D body and prepare a one-page visit record.",
+      "codeRepository": "https://github.com/Lyrapower/bodymap",
+      "author": {
+        "@id": "https://lyrapower.github.io/#lyra-wang"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://lyrapower.github.io/#gate",
+      "name": "Contract Gate",
+      "description": "Verify file contents at handoff between AI agent steps.",
+      "codeRepository": "https://github.com/Lyrapower/contract-gate",
+      "author": {
+        "@id": "https://lyrapower.github.io/#lyra-wang"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://lyrapower.github.io/#research",
+      "name": "The diamond constant",
+      "url": "https://doi.org/10.5281/zenodo.25113187",
+      "creativeWorkStatus": "Preprint"
+    }
+  ]
+}</script>
 <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
@@ -41,10 +115,17 @@
 <main id="top">
   <section class="scene hero" data-form="ring">
     <div class="copy">
-      <h1 data-t="hero.h">Things you can see, touch, and check for yourself.</h1>
-      <p class="lead" data-t="hero.lead">I’m Lyra. I do independent research and build open-source software. You can try each of these right here.</p>
+      <div class="orbit">
+        <button id="prev" type="button" aria-label="Previous preview">←</button>
+        <span id="figure">01 / 05 · Ring Nebula</span>
+        <button id="next" type="button" aria-label="Next preview">→</button>
+      </div>
+      <div class="fallback" data-t="fallback">Static view · Project links are still available.</div>
+      <div class="kicker" data-t="edition">Interactive portfolio</div>
+      <h1 data-t="hero.h">One field.<br><em>Four experiments.</em></h1>
+      <p class="lead" data-t="hero.lead">I’m Lyra Wang. I build open-source tools for exploring sound, the human body and AI reliability. Try them here.</p>
       <ul class="index" id="index">
-        <li><a href="#work" data-peek="galaxy"><b data-t="ix.vg">Make a sound</b><span>Voice Garden</span></a></li>
+        <li><a href="#work" data-peek="galaxy"><b data-t="ix.vg">Move a galaxy</b><span>Voice Garden</span></a></li>
         <li><a href="#relae" data-peek="skin"><b data-t="ix.re">Point to where it hurts</b><span>RELAE</span></a></li>
         <li><a href="#gate" data-peek="page"><b data-t="ix.cg">Change one digit</b><span>Contract Gate</span></a></li>
         <li><a href="#research" data-peek="lattice"><b data-t="ix.dc">Stack 35 points</b><span data-t="dc.h">The diamond constant</span></a></li>
@@ -55,8 +136,9 @@
   <section class="scene" id="work" data-form="galaxy">
     <div class="copy">
       <h2 data-t="vg.h">Make a sound. Watch it become a galaxy.</h2>
-      <p data-t="vg.p">Voice Garden listens to your microphone or a demo track and moves 100,000 particles with it. It all happens in the browser, and nothing is uploaded.</p>
-      <p class="act"><button class="primary" id="play" type="button" aria-pressed="false" data-t="vg.play">Play music into this field</button></p>
+      <p data-t="vg.p">Play the demo track here. In the full Voice Garden, your microphone moves 100,000 particles. Audio stays in your browser.</p>
+      <p class="act sound"><button class="primary" id="play" type="button" aria-pressed="false" data-t="vg.play">Play music into this field</button>
+        <label><span data-t="volume">Volume</span><input id="volume" type="range" min="0" max="100" value="55"></label></p>
       <p class="links"><a href="https://lyrapower.github.io/voice-garden/" data-t="vg.open">Open Voice Garden</a><a href="https://github.com/Lyrapower/voice-garden" data-t="source">Source code</a></p>
     </div>
   </section>

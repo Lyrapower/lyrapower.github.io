@@ -25,10 +25,13 @@ void form(int f, mat3 R, float k, out vec3 p, out vec3 c, out float b, out float
     float a = atan(p.y, p.x), l = length(p.xy);
     float far = smoothstep(.1, .3, l); p.xy *= 1. + far * (.018 * sin(a * 5. + uTime * .7) + .02 * sin(l * 9. - uTime * .9));
     p.z += far * .05 * sin(a * 3. - uTime * .5);
-    b *= .8 + .3 * sin(a * 2. + uTime * .6);
+    float tide = sin(3. * a - 6. * l + uTime * .42);
+    p.z += .035 * tide * far;
+    c = mix(c, vec3(.42,.78,1.), .32 * smoothstep(.1,.95,tide) * far);
+    b *= .95 + .23 * sin(a * 2. + uTime * .6) + .16 * tide;
   } else if(f == ${F.galaxy}){
-    float a = uTime * .22 / (.35 + q.w), ca = cos(a * .35 + uTime * .05), sa = sin(a * .35 + uTime * .05);
-    ca = cos(uTime * .09); sa = sin(uTime * .09);
+    float a = uTime * .09 + .20 * sin(uTime * .45 - q.w * 2.) + uBass * .10 / (.5 + abs(q.w));
+    float ca = cos(a), sa = sin(a);
     p.xz = mat2(ca, sa, -sa, ca) * p.xz;
     p.y += sin(q.w * 9. - uTime * 3.) * (.012 + .3 * uBass) * smoothstep(.05, .5, q.w);
     p.xz *= 1. + .16 * uBass;
@@ -38,12 +41,12 @@ void form(int f, mat3 R, float k, out vec3 p, out vec3 c, out float b, out float
     float up = .5 + .5 * n.y;
     b *= smoothstep(-.12, .1, n.z) * (.14 + 1.55 * rim * rim + .28 * up);
     if(f == ${F.bone}) b *= .8;
-    float scan = smoothstep(.05, 0., abs(p.y - (mod(uTime * .28, 3.4) - 1.7)));
+    float scan = 1. - smoothstep(0., .05, abs(p.y - (mod(uTime * .28, 3.4) - 1.7)));
     b += b * scan * 1.4;
     if(uMark.w >= 0.){
       float d = distance(p, uMark.xyz), wave = uMark.w * .34;
-      float glow = smoothstep(.085, .0, d) * (1.3 + .5 * sin(uTime * 3.));
-      float pulse = smoothstep(.03, 0., abs(d - wave)) * max(0., 1. - uMark.w * .8);
+      float glow = (1. - smoothstep(0., .085, d)) * (1.3 + .5 * sin(uTime * 3.));
+      float pulse = (1. - smoothstep(0., .03, abs(d - wave))) * max(0., 1. - uMark.w * .8);
       c = mix(c, vec3(1., .62, .42), clamp(glow + pulse, 0., 1.)); b += (glow * .9 + pulse * .8) * smoothstep(-.1, .2, n.z); s += glow * .7;
     }
   } else if(f == ${F.edited}){
@@ -73,7 +76,8 @@ void main(){
   float w = 3.6 - p.z;
   vec2 xy = p.xy * 3.6 / w;
   vec2 dp = xy + uOff * vec2(uAspect, 1.) - uPointer; float near = exp(-dot(dp, dp) * 26.) * uHover;
-  xy += normalize(dp + 1e-4) * near * .085; b *= 1. + near * .9;
+  vec2 tangent = vec2(-dp.y, dp.x);
+  xy += (dp * .35 + tangent * .52) * near; b *= 1. + near * .9;
   gl_Position = vec4(xy.x / uAspect + uOff.x, xy.y + uOff.y, 0., 1.);
   gl_PointSize = clamp(uPx * s * (.75 + .5 * r) * 3.6 / w * (.8 + b * .5), 1., 26.);
   vCol = vec4(c, b);
@@ -154,8 +158,8 @@ export class Field {
   resize() {
     const w = this.canvas.clientWidth || 1, h = this.canvas.clientHeight || 1;
     const d = Math.min(devicePixelRatio || 1, w > 1600 ? 1.5 : 2);
-    this.canvas.width = Math.round(w * d);
-    this.canvas.height = Math.round(h * d);
+    if (this.canvas.width !== Math.round(w * d)) this.canvas.width = Math.round(w * d);
+    if (this.canvas.height !== Math.round(h * d)) this.canvas.height = Math.round(h * d);
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     this.aspect = w / h;
     this.px = Math.max(1.9, Math.min(w, h) / 330) * d;
