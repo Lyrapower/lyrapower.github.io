@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/classics.mjs dist",
+    "build": "tsc && vite build && node scripts/classics.mjs dist && node scripts/pain-words.mjs dist",
     "preview": "vite preview",
     "test": "vitest run"
   },
