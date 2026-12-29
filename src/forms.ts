@@ -1,12 +1,12 @@
 // Every formation is the same N particles in a different place.
 // Index order is random, so drawing the first n gives an even, thinner version.
 export const N = 60000;
-export const W = 256;
+export const W = 512;
 export const ROWS = Math.ceil(N / W);
 
 /** Row in the data texture for each formation. */
-export const F = { ring: 0, galaxy: 1, skin: 2, bone: 3, page: 4, edited: 5, lattice: 6, lyra: 7 } as const;
-export const FORMS = 8;
+export const F = { ring: 0, galaxy: 1, skin: 2, bone: 3, page: 4, edited: 5, lattice: 6, lyra: 7, bore: 8 } as const;
+export const FORMS = 9;
 
 export type RGB = [number, number, number];
 export const CHAMPAGNE: RGB = [238, 205, 160];
@@ -17,7 +17,7 @@ const ALERT: RGB = [255, 84, 92];
 const PEARL: RGB = [236, 232, 246];
 
 export interface FormData {
-  /** xyz position, w = layer for the lattice or a packed normal for the body. */
+  /** xyz position, w = layer for the lattice, a packed normal for the body, or the part of the plug scene. */
   pos: Float32Array;
   /** rgb colour, a = brightness. */
   col: Uint8Array;
@@ -273,6 +273,48 @@ function constellation(put: Put) {
   }
 }
 
+/** One unit of the CAD case, in field units. */
+export const UNIT = 0.43;
+/** The block, the plug and the light behind them. w: 0 block, 1 plug (stretched in the shader), 2 to 3 a beam and its phase, 3 the glow in the gap. */
+function bore(put: Put) {
+  const r = rng(320), T = UNIT / 2;
+  type V = [number, number];
+  const square = (h: number): V[] => [[-h, -h], [h, -h], [h, h], [-h, h]];
+  const outer = square(2), gem: V[] = [[0, -1.5], [1.5, 0], [0, 1.5], [-1.5, 0]];
+  const line = (i: number, v: V[], w: number, c: RGB, b: number, posts: number) => {
+    const s = Math.floor(r() * 4), A = v[s]!, B = v[(s + 1) % 4]!, j = () => gauss(r) * 0.0035;
+    if (r() < posts) put(i, A[0] * UNIT + j(), A[1] * UNIT + j(), (r() * 2 - 1) * T, w, c, b);
+    else {
+      const t = r();
+      put(i, (A[0] + (B[0] - A[0]) * t) * UNIT + j(), (A[1] + (B[1] - A[1]) * t) * UNIT + j(), T + j(), w, c, b);
+    }
+  };
+  for (let i = 0; i < N; i++) {
+    const k = r();
+    if (k < 0.1) line(i, outer, 0, LAVENDER, 0.55, 0.1);
+    else if (k < 0.12) {
+      // The far edge, faint: enough to read the thickness, not enough to tangle with the front.
+      const h = outer[Math.floor(r() * 4)]!, t = (r() * 2 - 1) * 2, side = r() < 0.5;
+      put(i, (side ? h[0] : t) * UNIT, (side ? t : h[1]) * UNIT, -T, 0, LAVENDER, 0.2);
+    } else if (k < 0.34) {
+      let x = 0, y = 0;
+      do { x = r() * 4 - 2; y = r() * 4 - 2; } while (Math.max(Math.abs(x), Math.abs(y)) < 1);
+      put(i, x * UNIT, y * UNIT, T, 0, mix(LAVENDER, TEAL, 0.25 - y * 0.15), 0.2 + 0.2 * r() ** 2);
+    } else if (k < 0.43) line(i, gem, 1, mix(TEAL, PEARL, 0.5), 0.6, 0.05);
+    else if (k < 0.62) {
+      const u = r() * 2 - 1, v = r() * 2 - 1;
+      put(i, (u + v) * 0.75 * UNIT, (u - v) * 0.75 * UNIT, T, 1, mix(TEAL, LAVENDER, 0.45 - (u - v) * 0.4), 0.36);
+    } else {
+      // Light only where some plug could let it through: the corners outside the smallest diamond.
+      let x = 0, y = 0;
+      do { x = r(); y = r(); } while (x + y < 1.05);
+      const X = x * (r() < 0.5 ? -1 : 1) * UNIT, Y = y * (r() < 0.5 ? -1 : 1) * UNIT;
+      if (k < 0.76) put(i, X, Y, T, 3, mix(CHAMPAGNE, PEARL, 0.35 + r() * 0.4), 0.7);
+      else put(i, X, Y, 0, 2 + r() * 0.999, mix(CHAMPAGNE, PEARL, r() ** 3), 0.6 + 0.4 * r() ** 4);
+    }
+  }
+}
+
 export function build(raw: ArrayBuffer | null, family: string): FormData {
   const pos = new Float32Array(W * ROWS * FORMS * 4);
   const col = new Uint8Array(W * ROWS * FORMS * 4);
@@ -288,5 +330,6 @@ export function build(raw: ArrayBuffer | null, family: string): FormData {
   page(put(F.page), put(F.edited), family);
   lattice(put(F.lattice));
   constellation(put(F.lyra));
+  bore(put(F.bore));
   return { pos, col };
 }

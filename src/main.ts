@@ -2,6 +2,7 @@ import './style.css';
 import { Field, rotation, turn, type Frame, type Mat3 } from './field';
 import { build, BODY_SCALE, F, INVOICE, N, points, TAMPERED, latticeSites } from './forms';
 import { sha256, short } from './hash';
+import { CASE, SEALED, gaps, volume as solid } from './plug';
 import { stage } from './stage';
 import { zh } from './zh';
 
@@ -16,6 +17,7 @@ const en: Record<string, string> = {
   stop: 'Stop the music', pause: 'Pause motion', skin: 'Back to the skin', restore: 'Put it back', play: 'Resume motion',
   marked: 'Marked. In RELAE you would now say what it feels like and since when.',
   ok: 'Accepted, same bytes', bad: 'Rejected, the file changed', audio: 'The track did not load. Try again.',
+  open: 'Open it again', leaks: '4 corners still leak', shut: 'Sealed. No light gets through',
 };
 for (const n of nodes) en[n.dataset.t!] ??= n.innerHTML;
 let zhOn = false;
@@ -24,7 +26,8 @@ const layerText = (n: number, s: number) => (zhOn ? `${n} 层，${s} 个位点` 
 
 /* ---------- state ---------- */
 let layers = 5, bones = false, edited = false, playing = false, moving = !reduce.matches, marked = false;
-const show = { bone: 0, edit: 0, layers: 5 };
+let plug = CASE;
+const show = { bone: 0, edit: 0, layers: 5, plug: CASE };
 
 function render() {
   caption();
@@ -40,6 +43,7 @@ function render() {
   set('play', playing, 'vg.play', 'stop');
   set('bones', bones, 're.bones', 'skin');
   set('tamper', edited, 'cg.change', 'restore');
+  drawPlug();
   $('motion').setAttribute('aria-label', t(moving ? 'pause' : 'play'));
   $('motion').title = t(moving ? 'pause' : 'play');
   root.classList.toggle('paused', !moving);
@@ -48,6 +52,19 @@ function render() {
   $<HTMLButtonElement>('minus').disabled = layers === 1;
   $<HTMLButtonElement>('plus').disabled = layers === 5;
   void check();
+}
+
+const width = $<HTMLInputElement>('plug-width');
+function drawPlug() {
+  const shut = gaps(plug) === 0;
+  width.valueAsNumber = plug;
+  $('plug-size').textContent = plug.toFixed(1);
+  $('plug-volume').textContent = solid(plug).toFixed(3);
+  const said = t(shut ? 'shut' : 'leaks');
+  if ($('plug-state').textContent !== said) $('plug-state').textContent = said;
+  $('seal').innerHTML = t(shut ? 'open' : 'pl.seal');
+  $('seal').setAttribute('aria-pressed', String(shut));
+  $('gem').setAttribute('transform', `scale(${plug / CASE})`);
 }
 
 /** The real comparison: both fingerprints are computed from the text shown on the page. */
@@ -76,6 +93,8 @@ $('bones').onclick = () => { bones = !bones; render(); kick(); };
 $('tamper').onclick = () => { edited = !edited; render(); kick(); };
 $('minus').onclick = () => { layers = Math.max(1, layers - 1); render(); kick(); };
 $('plus').onclick = () => { layers = Math.min(5, layers + 1); render(); kick(); };
+width.oninput = () => { plug = width.valueAsNumber; drawPlug(); kick(); };
+$('seal').onclick = () => { plug = gaps(plug) ? SEALED : CASE; drawPlug(); kick(); };
 $('motion').onclick = () => { moving = !moving; render(); kick(); };
 reduce.onchange = () => { moving = !reduce.matches; render(); kick(); };
 
@@ -164,6 +183,7 @@ function listen(dt: number) {
 /* ---------- field ---------- */
 const canvas = $<HTMLCanvasElement>('field');
 const scenes = [...document.querySelectorAll<HTMLElement>('.scene')];
+const LAST = scenes.length - 1;
 const kinds = scenes.map((s) => s.dataset.form as keyof typeof F);
 let centres: number[] = [];
 /** On narrow screens: the free space above each scene's text, as [centre, half-height] in view units. */
@@ -185,7 +205,7 @@ function measure() {
   const tall = canvas.clientHeight, head = document.querySelector('header')!.offsetHeight - 14;
   room = scenes.map((s) => {
     const copy = s.querySelector<HTMLElement>('.copy')!;
-    const text = (copy.firstElementChild as HTMLElement).getBoundingClientRect().top - copy.getBoundingClientRect().top;
+    const text = [...copy.children].find((e) => e.getClientRects().length)!.getBoundingClientRect().top - copy.getBoundingClientRect().top;
     const bottom = Math.max(head + 120, text - 14);
     return [1 - (head + bottom) / tall, (bottom - head) / tall];
   });
@@ -200,7 +220,7 @@ function onScroll() {
   const near = Math.round(at);
   for (const a of document.querySelectorAll('nav a')) {
     const h = a.getAttribute('href');
-    const on = h === '#about' ? near === 5 : h === '#research' ? near === 4 : h === '#work' ? near > 0 && near < 4 : false;
+    const on = h === '#about' ? near === LAST : h === '#research' ? near === 4 || near === 5 : h === '#work' ? near > 0 && near < 4 : false;
     if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   }
   kick();
@@ -216,6 +236,7 @@ function pose(k: keyof typeof F): Mat3 {
     case 'skin': return rotation(y + Math.sin(time * 0.3) * 0.55, p * 0.4 + 0.04);
     case 'page': return rotation(y - 0.3 + s * 0.07, p + 0.09);
     case 'lattice': return rotation(y + time * 0.16, p + 0.2);
+    case 'bore': return rotation(y - 0.5 + s * 0.12, p + 0.24);
     default: return rotation(y * 0.5 + s * 0.03, p * 0.5);
   }
 }
@@ -240,9 +261,9 @@ function peek(k: keyof typeof F) {
 }
 function caption() {
   const i = tour.indexOf(front);
-  const names = zhOn ? ['环状星云', '声音花园', '人体地图', '文件交接', '四面体'] :
-    ['Ring Nebula', 'Voice Garden', 'RELAE', 'Contract Gate', 'Tetrahedron'];
-  $('figure').textContent = `0${i + 1} / 05  ·  ${names[i]}`;
+  const names = zhOn ? ['环状星云', '声音花园', '人体地图', '文件交接', '四面体', '菱形塞'] :
+    ['Ring Nebula', 'Voice Garden', 'RELAE', 'Contract Gate', 'Tetrahedron', 'Diamond plug'];
+  $('figure').textContent = names[i]!;
   $('prev').setAttribute('aria-label', zhOn ? '上一个预览' : 'Previous preview');
   $('next').setAttribute('aria-label', zhOn ? '下一个预览' : 'Next preview');
   $('figure').dataset.hint = zhOn ? '拖动旋转' : 'Drag to rotate';
@@ -270,12 +291,12 @@ for (const a of rows) {
 const kindAt = (n: number) => (n === 0 ? front : kinds[n]!);
 
 function layout(): { off: [number, number]; scale: number } {
-  const i = Math.min(5, Math.floor(shown)), f = shown - i;
+  const i = Math.min(LAST, Math.floor(shown)), f = shown - i;
   const aspect = field!.aspect;
   // Fraction of the view's half-height each formation should fill.
   const size = (n: number, k = kindAt(n)) => {
-    const wide = { ring: 1.2, galaxy: 1.36, skin: 0.62, page: 1.24, lattice: 1.0, lyra: 0.95 } as Record<string, number>;
-    const tall = { ring: 0.98, galaxy: 0.7, skin: 1.2, page: 0.86, lattice: 1.12, lyra: 1.16 } as Record<string, number>;
+    const wide = { ring: 1.2, galaxy: 1.36, skin: 0.62, page: 1.24, lattice: 1.0, lyra: 0.95, bore: 1.12 } as Record<string, number>;
+    const tall = { ring: 0.98, galaxy: 0.7, skin: 1.2, page: 0.86, lattice: 1.12, lyra: 1.16, bore: 1.02 } as Record<string, number>;
     const half = narrow.matches ? { x: aspect * 0.95, y: room[n]![1] * 0.98 } : { x: aspect * 0.5, y: 0.86 };
     return Math.min(half.x / wide[k]!, half.y / tall[k]!);
   };
@@ -283,7 +304,7 @@ function layout(): { off: [number, number]; scale: number } {
     const a = size(0, behind), b = size(0), m = turned * turned * (3 - 2 * turned);
     return { scale: a + (b - a) * m, off: narrow.matches ? [0, room[0]![0]] : [0.4, 0] };
   }
-  const j = Math.min(5, i + 1), a = size(i), b = size(j);
+  const j = Math.min(LAST, i + 1), a = size(i), b = size(j);
   const m = f * f * (3 - 2 * f);
   return { scale: a + (b - a) * m, off: narrow.matches ? [0, room[i]![0] + (room[j]![0] - room[i]![0]) * m] : [0.4, 0] };
 }
@@ -311,13 +332,15 @@ function step(now: number) {
   show.bone += ((bones ? 1 : 0) - show.bone) * (!moving ? 1 : 1 - Math.exp(-dt * 3.2));
   show.edit += ((edited ? 1 : 0) - show.edit) * (!moving ? 1 : 1 - Math.exp(-dt * 4));
   show.layers += (layers - show.layers) * (!moving ? 1 : 1 - Math.exp(-dt * 5));
+  show.plug += (plug - show.plug) * (!moving ? 1 : 1 - Math.exp(-dt * 6));
+  if (Math.abs(plug - show.plug) < 0.002) show.plug = plug;
   hover += (hoverTo - hover) * (1 - Math.exp(-dt * 6));
   if (!moving) { spin = 0; hoverTo = hover = 0; }
   if (!dragging && moving) { dragYaw += spin * dt; spin *= Math.exp(-dt * 2.6); dragPitch *= Math.exp(-dt * 0.9); }
   if (mark[3] >= 0) mark[3] += dt;
   listen(dt);
   if (playing && Math.abs(at - 1) > 0.6) stopSound();
-  const i = Math.min(5, Math.floor(shown + 1e-3)), j = Math.min(5, i + 1);
+  const i = Math.min(LAST, Math.floor(shown + 1e-3)), j = Math.min(LAST, i + 1);
   const turning = i === 0 && turned < 1;
   const a = turning ? behind : kindAt(i), b = turning ? front : kinds[j]!, x = altOf(a), y = altOf(b);
   const { off, scale } = layout();
@@ -325,13 +348,13 @@ function step(now: number) {
   const f: Frame = {
     form: [F[a], x[0], F[b], y[0]], alt: [x[1] < 0.004 ? 0 : x[1], y[1] < 0.004 ? 0 : y[1]],
     mix: turning ? turned : Math.max(0, Math.min(1, shown - i)) < 0.002 ? 0 : shown - i,
-    time, level: moving ? level : 0, bass: moving ? bass : 0, layers: show.layers, drift: reduce.matches ? 0 : 1, scale, hover: a === 'skin' ? hover * 0.25 : a === 'page' ? hover * 0.5 : hover,
+    time, level: moving ? level : 0, bass: moving ? bass : 0, layers: show.layers, plug: show.plug, drift: reduce.matches ? 0 : 1, scale, hover: a === 'skin' ? hover * 0.25 : a === 'page' ? hover * 0.5 : hover,
     ra: pose(a), rb: pose(b), off, pointer, mark, count: narrow.matches ? 34000 : N,
     // The ring is small on a phone, so its particles crowd together and need less light.
     gain: narrow.matches ? 1.25 - 0.62 * ((a === 'ring' ? 1 - part : 0) + (b === 'ring' ? part : 0)) : 1,
   };
   field.draw(f);
-  const settled = Math.abs(at - shown) + Math.abs((bones ? 1 : 0) - show.bone) + Math.abs((edited ? 1 : 0) - show.edit) + Math.abs(layers - show.layers) < 0.003;
+  const settled = Math.abs(at - shown) + Math.abs((bones ? 1 : 0) - show.bone) + Math.abs((edited ? 1 : 0) - show.edit) + Math.abs(layers - show.layers) + Math.abs(plug - show.plug) < 0.003;
   if (moving || !settled || turned < 1) kick();
 }
 function kick() {
@@ -340,7 +363,7 @@ function kick() {
 
 /* ---------- pointer: drag to turn, tap the body to mark ---------- */
 let dragging = false, px = 0, py = 0, moved = 0, lastMove = 0;
-const free = (e: Event) => !(e.target as Element).closest('a,button,p,h1,h2,dl,.more,footer,header,.stepper');
+const free = (e: Event) => !(e.target as Element).closest('a,button,input,label,output,p,h1,h2,dl,.more,footer,header,.stepper');
 const toView = (e: PointerEvent) => {
   pointer[0] = ((e.clientX / innerWidth) * 2 - 1) * (field?.aspect ?? 1);
   pointer[1] = 1 - (e.clientY / canvas.clientHeight) * 2;

@@ -97,7 +97,7 @@ def interactions(browser, url):
     page.locator("#next").press("ArrowLeft")
     assert "Ring Nebula" in page.locator("#figure").inner_text()
     page.locator("#prev").tap()
-    assert "Tetrahedron" in page.locator("#figure").inner_text()
+    assert "Diamond plug" in page.locator("#figure").inner_text()
     for lang in ["en","zh-CN"]:
         assert page.locator("html").get_attribute("lang") == lang
         for width,height in [(320,568),(390,844),(768,1024),(1360,840)]:
@@ -112,6 +112,15 @@ def interactions(browser, url):
     page.wait_for_selector('#hash:not(.bad)')
     page.locator('#minus').click()
     assert '20 sites' in page.locator('#sites').inner_text()
+    assert 'leak' in page.locator('#plug-state').inner_text()
+    page.locator('#seal').click()
+    assert 'Sealed' in page.locator('#plug-state').inner_text()
+    assert page.locator('#plug-volume').inner_text() == '16.000'
+    page.locator('#plug-width').press('ArrowLeft')
+    assert 'leak' in page.locator('#plug-state').inner_text()
+    page.locator('#plug-width').press('ArrowRight')
+    page.locator('#seal').click()
+    assert page.locator('#plug-volume').inner_text() == '15.500'
     assert not errors, errors
     page.close()
     for failing in ['webgl','geometry']:

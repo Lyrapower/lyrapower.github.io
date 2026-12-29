@@ -1,11 +1,11 @@
-import { F, FORMS, ROWS, W, type FormData } from './forms';
+import { F, FORMS, ROWS, UNIT, W, type FormData } from './forms';
 
 const VERT = `#version 300 es
 precision highp float; precision highp sampler2D;
 uniform sampler2D uPos, uCol;
 uniform ivec4 uForm;          // a, a alternate, b, b alternate
 uniform vec2 uAlt;            // how far each side is into its alternate
-uniform float uMix, uTime, uLevel, uBass, uLayers, uPx, uAspect, uDrift, uScale, uHover;
+uniform float uMix, uTime, uLevel, uBass, uLayers, uPlug, uPx, uAspect, uDrift, uScale, uHover;
 uniform mat3 uRa, uRb;
 uniform vec2 uOff, uPointer;
 uniform vec4 uMark;           // xyz in body space, w = age in seconds, < 0 when there is none
@@ -55,6 +55,24 @@ void form(int f, mat3 R, float k, out vec3 p, out vec3 c, out float b, out float
     float on = smoothstep(q.w, q.w + 1., uLayers); b *= on; p.y -= (1. - on) * .35 + (5. - uLayers) * .172;
   } else if(f == ${F.lyra}){
     b *= .75 + .4 * sin(uTime * (1. + h(float(gl_VertexID)) * 2.) + h(float(gl_VertexID) + 3.) * 6.28);
+  } else if(f == ${F.bore}){
+    float U = ${UNIT}, shut = smoothstep(3.86, 4., uPlug);
+    if(q.w >= 2.){
+      float open = smoothstep(-.004, .02, abs(p.x) + abs(p.y) - uPlug * .5 * U);
+      if(q.w >= 3.) { s = 1.3; b *= open * (1.15 + .15 * sin(uTime * 1.7 + p.x * 9.)); }
+      else {
+        float run = fract(q.w + uTime * .1);
+        p.z = U * .5 + 1.35 * run; p.xy *= 1. + .3 * run;
+        b *= open * pow(1. - run, 1.4) * 1.6; s = 1.1 + .9 * run;
+      }
+    } else if(q.w >= 1.){
+      p.xy *= uPlug / 3.; b *= 1. + .9 * shut + .12 * sin(uTime * 1.4 + p.y * 6.);
+    } else {
+      // The face catches some of the light that escapes.
+      vec2 m = abs(p.xy) - U; float d = length(m);
+      float spill = exp(-d * d * 22.) * clamp((4. - uPlug) * .9, 0., 1.);
+      c = mix(c, vec3(1., .82, .58), .75 * spill); b *= .8 + 1.8 * spill;
+    }
   }
   p = R * p;
 }
@@ -103,7 +121,7 @@ export function turn(m: Mat3, x: number, y: number, z: number): [number, number,
 export interface Frame {
   form: [number, number, number, number];
   alt: [number, number];
-  mix: number; time: number; level: number; bass: number; layers: number;
+  mix: number; time: number; level: number; bass: number; layers: number; plug: number;
   drift: number; scale: number; hover: number;
   ra: Mat3; rb: Mat3;
   off: [number, number]; pointer: [number, number];
@@ -184,6 +202,7 @@ export class Field {
     gl.uniform1f(u.uLevel!, f.level);
     gl.uniform1f(u.uBass!, f.bass);
     gl.uniform1f(u.uLayers!, f.layers);
+    gl.uniform1f(u.uPlug!, f.plug);
     gl.uniform1f(u.uPx!, this.px);
     gl.uniform1f(u.uAspect!, this.aspect);
     gl.uniform1f(u.uDrift!, f.drift);

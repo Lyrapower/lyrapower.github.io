@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { BODY_SCALE, INVOICE, LYRA_LINES, LYRA_STARS, TAMPERED, latticeBonds, latticeSites, packNormal, points, skyXY } from '../src/forms';
 import { rotation, turn } from '../src/field';
 import { sha256 } from '../src/hash';
+import { CASE, SEALED, gaps, volume } from '../src/plug';
 import { stage } from '../src/stage';
 import { zh } from '../src/zh';
 
@@ -15,6 +16,24 @@ describe('lattice', () => {
   it('joins only nearest neighbours: 6 bonds per small tetrahedron', () => {
     expect(latticeBonds(latticeSites(2)).length).toBe(6);
     expect(latticeBonds(latticeSites(5)).length).toBe(6 * 20);
+  });
+});
+
+describe('diamond plug', () => {
+  it('has the volume you get by counting the solid', () => {
+    for (const d of [2.1, CASE, 3.7, SEALED]) {
+      let solid = 0;
+      const n = 1600;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        const x = Math.abs(((i + 0.5) / n) * 4 - 2), y = Math.abs(((j + 0.5) / n) * 4 - 2);
+        if (Math.max(x, y) > 1 || x + y < d / 2) solid++;
+      }
+      expect((solid / n ** 2) * 16).toBeCloseTo(volume(d), 1);
+    }
+    expect(volume(CASE)).toBe(15.5);
+  });
+  it('leaks at four corners until the plug reaches them', () => {
+    expect([2.1, 3, 3.9, 4].map(gaps)).toEqual([4, 4, 4, 0]);
   });
 });
 

@@ -101,69 +101,6 @@
   ]
 }</script>
 <script type="module" src="/src/main.ts"></script>
-<style>
-#diamond-plug{pointer-events:auto;position:relative;display:grid;grid-template-columns:1.12fr 1fr;gap:5vw;align-items:center;padding:clamp(68px,9vw,150px) var(--gut);background:radial-gradient(ellipse at 78% 48%,#202743,#0c0d1b 60%);color:var(--ink);scroll-margin-top:50px}
-html:lang(en) #diamond-plug [lang=zh],html:lang(zh) #diamond-plug [lang=en]{display:none}
-#diamond-plug h2{font-size:clamp(36px,5vw,78px);margin:20px 0}
-#diamond-plug small{letter-spacing:.16em;color:var(--champagne);font-size:12px}
-#diamond-plug p{color:var(--soft);max-width:48ch}
-#bore-controls{margin:24px 0}
-#diamond-plug input{display:block;width:100%;height:44px;accent-color:#95daca;cursor:ew-resize}
-#restore-cad{border:none;background:none;font:inherit;color:var(--champagne);padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
-#diamond-plug figure{margin:0}
-#diamond-plug svg{display:block;width:100%;max-height:54vh}
-#diamond-plug figcaption{display:flex;justify-content:space-evenly;align-items:baseline;font-size:14px;color:var(--soft)}
-#diamond-plug b{color:#abecde;font:normal clamp(24px,3vw,44px) monospace}
-#diamond-plug #gaps{color:#ffc77a}
-#diamond-plug .credit,#diamond-plug .refs,#restore-cad{font-size:16px}
-#diamond-plug .refs{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:14px;color:var(--champagne)}
-@media(max-width:760px){
-#diamond-plug{display:flex;flex-direction:column;gap:0;align-items:stretch;padding-block:52px}
-#diamond-plug>div{display:contents}
-#diamond-plug figure{order:1;margin:10px 0}
-#diamond-plug svg{height:31svh}
-#diamond-plug #bore-controls{order:2;margin:12px 0}
-#diamond-plug .credit,#diamond-plug .refs{order:3}
-}
-html:lang(en) .hero [lang=zh],html:lang(zh) .hero [lang=en]{display:none}
-.scene.hero h1{font-size:clamp(56px,6.35vw,98px);line-height:1.05;letter-spacing:-.05em}
-.scene.hero .role{color:var(--champagne);font-size:clamp(14px,1.2vw,18px);margin-top:10px}
-.scene.hero .mission{font-size:clamp(17px,1.4vw,22px);line-height:1.38;color:#e1deeb;margin-top:16px;max-width:42ch}
-.case-note{margin-top:24px;width:100%;padding:15px 18px 4px;background:linear-gradient(110deg,#222340ce,#14132873);border-left:2px solid #b2ddda;border-radius:0 14px 14px 0}
-.case-demo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
-.case-demo small{display:block;font:600 10px/1.6 var(--text);letter-spacing:.16em;color:#9dd9d1}
-.case-demo strong{font:400 clamp(18px,1.56vw,24px)/1.35 var(--display)}
-.case-demo i{margin-left:auto;color:var(--champagne);font:22px var(--text)}
-.case-demo .plug{transition:transform .55s ease}
-.case-demo:is(:hover,:focus-visible) .plug{transform:scale(1.33333)}
-.scene.hero .case-note p{margin:6px 0 0;font:400 15px/1.4 var(--text);color:#d1cfe1}
-.sources{display:flex;gap:clamp(12px,1.6vw,28px);flex-wrap:wrap}
-.sources a{display:inline-flex;align-items:center;min-height:44px;font:500 14px var(--text);color:var(--champagne);text-decoration:none}
-.sources a:hover,.sources a:focus-visible{text-decoration:underline}
-.hero #index{margin-top:18px}
-.hero #index a{padding-block:8px}
-@media(min-width:821px){
- .scene.hero .copy{max-width:min(46%,580px);padding:88px 0 26px}
-}
-@media(max-width:820px){
- .scene.hero h1{font-size:clamp(38px,11vw,56px)}
- .scene.hero .role{margin-top:4px;font-size:clamp(12px,3.6vw,16px)}
- .scene.hero .mission{font-size:16px;margin-top:8px}
- .case-note{margin-top:14px;padding:10px 12px 0}
- .case-demo{gap:8px}
- .case-demo svg{width:42px;height:42px}
- .scene.hero .case-note p{font-size:14px}
- .sources{justify-content:space-between;gap:2px}
- .sources a{font-size:clamp(12px,3.4vw,15px)}
- .hero #index{margin-top:12px}
- .hero #index a{padding-block:5px;min-height:42px}
- .scene.hero .orbit{margin-bottom:10px}
- .scene.hero .copy{padding-top:max(150px,28svh);padding-bottom:16px}
-}
-@media(max-width:820px) and (max-height:740px){
- .scene.hero .copy{padding-top:30svh;justify-content:flex-start}
-}
-</style>
 </head>
 <body>
 <a class="skip" href="#work" data-t="skip">Skip to the work</a>
@@ -188,39 +125,17 @@ html:lang(en) .hero [lang=zh],html:lang(zh) .hero [lang=en]{display:none}
     <div class="copy">
       <div class="orbit">
         <button id="prev" type="button" aria-label="Previous preview">←</button>
-        <span id="figure">01 / 05 · Ring Nebula</span>
+        <span id="figure">Ring Nebula</span>
         <button id="next" type="button" aria-label="Next preview">→</button>
       </div>
       <div class="fallback" data-t="fallback">Static view · Project links are still available.</div>
-      <h1>Lyra <em>Wang</em></h1>
-      <p class="role" lang="en">Independent researcher · Open-source developer</p>
-      <p class="role" lang="zh">独立研究者 · 开源软件开发者</p>
-      <p class="mission" lang="en">I build tools that check AI work, map pain in 3D and turn sound into galaxies.</p>
-      <p class="mission" lang="zh">我做的工具能核验 AI 的交付，在三维人体上标记疼痛，让声音变成星系。</p>
-      <div class="case-note">
-        <a href="#diamond-plug" class="case-demo">
-          <svg width="54" height="54" aria-hidden="true" viewBox="-24 -24 48 48">
-            <rect x="-20" y="-20" width="40" height="40" rx="2" fill="#262540" stroke="#827897"/>
-            <path d="M-10 -10H10V10H-10Z" fill="#ffd499"/>
-            <path class="plug" d="M0 -15L15 0 0 15 -15 0Z" fill="#96dacf"/>
-          </svg>
-          <span><small>BREP-BENCH &nbsp; / &nbsp; #320</small>
-            <strong lang="en">Try my diamond plug test</strong><strong lang="zh">试试我的菱形塞测试</strong>
-          </span><i aria-hidden="true">↘</i>
-        </a>
-        <p lang="en">Contributors implemented it for three CAD kernels and reported passes.</p>
-        <p lang="zh">外部贡献者为三个 CAD 内核实现了这项测试，均报告通过。</p>
-        <div class="sources">
-          <a href="https://github.com/bmander/brep-bench/pull/337">next.BREP ↗</a>
-          <a href="https://github.com/bmander/brep-bench/pull/350">SolidCraft ↗</a>
-          <a href="https://github.com/bmander/brep-bench/pull/352">SpringRep ↗</a>
-        </div>
-      </div>
+      <h1 data-t="hero.h">I’m Lyra Wang. I build tools that check AI’s work, map pain in 3D and turn sound into galaxies.</h1>
       <ul class="index" id="index">
         <li><a href="#work" data-peek="galaxy"><b data-t="ix.vg">Move a galaxy</b><span>Voice Garden</span></a></li>
         <li><a href="#relae" data-peek="skin"><b data-t="ix.re">Point to where it hurts</b><span>RELAE</span></a></li>
         <li><a href="#gate" data-peek="page"><b data-t="ix.cg">Change one digit</b><span>Contract Gate</span></a></li>
         <li><a href="#research" data-peek="lattice"><b data-t="ix.dc">Stack 35 points</b><span data-t="dc.h">The diamond constant</span></a></li>
+        <li><a href="#diamond-plug" data-peek="bore"><b data-t="ix.pl">Shut out the light</b><span data-t="pl.name">Diamond plug</span></a></li>
       </ul>
     </div>
   </section>
@@ -265,56 +180,25 @@ html:lang(en) .hero [lang=zh],html:lang(zh) .hero [lang=en]{display:none}
       <h2 data-t="dc.h">The diamond constant</h2>
       <p data-t="dc.p">Stack five triangular layers and you get 35 sites. The first five shells of a three-dimensional harmonic oscillator also hold 35 spatial orbitals. How far does the correspondence go?</p>
       <div class="stepper"><button id="minus" type="button" aria-label="Remove a layer">−</button><output id="sites" aria-live="polite">5 layers, 35 sites</output><button id="plus" type="button" aria-label="Add a layer">+</button></div>
-      <p class="links"><a href="#diamond-plug">CAD · #320 ↓</a><a href="https://doi.org/10.5281/zenodo.25113187" data-t="dc.open">Read the preprint</a></p>
+      <p class="links"><a href="https://doi.org/10.5281/zenodo.25113187" data-t="dc.open">Read the preprint</a></p>
     </div>
   </section>
 
-  <section id="diamond-plug" aria-labelledby="bore-title">
-    <div>
-      <small>CAD &nbsp; / &nbsp; BREP-BENCH &nbsp; 320</small>
-      <h2 id="bore-title"><span lang="en">Does it seal?</span><span lang="zh">真的封住了吗？</span></h2>
-      <p lang="en">A diamond spans the square opening. Four tiny triangles still let light through. Widen the plug until the last gap disappears.</p>
-      <p lang="zh">菱形塞横跨方孔，四角却还透着光。拖宽塞子，看看缝隙何时消失。</p>
-      <div id="bore-controls" hidden>
-        <label for="width-cad"><span lang="en">Plug diagonal</span><span lang="zh">塞子对角线</span>　<output id="diag">3.0</output></label>
-        <input type="range" id="width-cad" min="2.1" max="4" step="0.1" value="3">
-        <button type="button" id="restore-cad"><span lang="en">Reset to case #320</span><span lang="zh">恢复 #320 原始尺寸</span></button>
+  <section class="scene" id="diamond-plug" data-form="bore">
+    <div class="copy">
+      <svg class="flat" viewBox="-212 -212 424 424" aria-hidden="true"><path d="M-200 -200H200V200H-200Z" fill="#23294a"/><path d="M-100 -100H100V100H-100Z" fill="#eecda0"/><path id="gem" d="M0 -150L150 0 0 150 -150 0Z" fill="#60cdd0"/></svg>
+      <h2 data-t="pl.h">Does it seal?</h2>
+      <p data-t="pl.p">A diamond-shaped plug spans a square hole, and light still gets through at the corners. Widen the plug until it goes dark.</p>
+      <div class="plug">
+        <label for="plug-width"><span data-t="pl.w">Plug width</span> <output id="plug-size" for="plug-width">3.0</output></label>
+        <input type="range" id="plug-width" min="2.1" max="4" step="0.1" value="3">
       </div>
-      <p class="credit"><span lang="en">I contributed the test and its OCCT implementation. Three other contributors reported passes in merged PRs.</span><span lang="zh">我提交了测试案例和 OCCT 实现。以下三位贡献者在已合并的 PR 中报告通过。</span></p>
-      <p class="refs"><a href="https://github.com/bmander/brep-bench/pull/320">#320 ↗</a> <a href="https://github.com/bmander/brep-bench/pull/337">next.BREP</a> <a href="https://github.com/bmander/brep-bench/pull/350">SolidCraft</a> <a href="https://github.com/bmander/brep-bench/pull/352">SpringRep</a></p>
+      <p class="state"><span id="plug-state" role="status">4 corners still leak</span><span class="vol"><span data-t="pl.v">Volume</span> <span id="plug-volume">15.500</span></span></p>
+      <p class="act"><button class="primary" id="seal" type="button" aria-pressed="false" data-t="pl.seal">Seal it</button></p>
+      <p class="fine" data-t="pl.fine">This is <a href="https://github.com/bmander/brep-bench/pull/320">test #320</a> in brep-bench, a benchmark for CAD kernels. I wrote the test and its OCCT implementation. Three other contributors implemented it for <a href="https://github.com/bmander/brep-bench/pull/337">next.BREP</a>, <a href="https://github.com/bmander/brep-bench/pull/350">SolidCraft</a> and <a href="https://github.com/bmander/brep-bench/pull/352">SpringRep</a>, and reported passes in merged pull requests.</p>
     </div>
-    <figure>
-      <svg viewBox="-240 -240 480 480" aria-hidden="true">
-        <defs>
-          <linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#536084"/><stop offset="1" stop-color="#1b223e"/></linearGradient>
-          <linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#bcfff1"/><stop offset=".48" stop-color="#70b8c4"/><stop offset="1" stop-color="#535694"/></linearGradient>
-        </defs>
-        <rect x="-200" y="-200" width="400" height="400" fill="url(#metal)" stroke="#a3aed2"/>
-        <path d="M-100 -100H100V100H-100Z" fill="#ffc77a"/>
-        <path id="gem" d="M0 -150L150 0 0 150 -150 0Z" fill="url(#glass)" stroke="#bcfff1"/>
-        <path d="M-100 -100H100V100H-100Z" stroke="#fff" stroke-opacity=".7" stroke-dasharray="4 6" fill="none"/>
-        <path d="M-212 -200h-12m6 0v400m-6 0h12M-200 -212v-12m0 6h400m0 -6v12" stroke="#bab2cf" fill="none"/>
-      </svg>
-      <figcaption aria-live="polite"><span><b id="gaps">4</b> <span lang="en">through-holes</span><span lang="zh">个通孔</span></span>
-      <span><b id="vol">15.500</b> <span lang="en">volume</span><span lang="zh">体积</span></span></figcaption>
-    </figure>
   </section>
-  <script>
-  (() => {
-    const get = id => document.getElementById(id), slider = get('width-cad');
-    function draw() {
-      const d = +slider.value;
-      get('gem').setAttribute('transform','scale(' + d/3 + ')');
-      get('diag').value = d.toFixed(1);
-      get('gaps').textContent = d < 4 ? '4' : '0';
-      get('vol').textContent = (16 - (4-d)**2/2).toFixed(3);
-    }
-    slider.oninput = draw;
-    get('restore-cad').onclick = () => { slider.value = '3'; draw(); };
-    get('bore-controls').hidden = false;
-    draw();
-  })();
-  </script>
+
   <section class="more" aria-labelledby="more-h">
     <h2 id="more-h" data-t="more.h">More to open</h2>
     <ul>
