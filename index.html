@@ -5,12 +5,12 @@
 <meta name="google-site-verification" content="P_aW4KLgSLqq7q0THPTv_B6fOYaINDVcRVadIi6KaSc" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lyra Wang: independent research and open-source software</title>
-<meta name="description" content="Lyra Wang builds Contract Gate, RELAE and Voice Garden. Explore her CAD regression test in brep-bench and the three implementations by external contributors.">
+<meta name="description" content="Lyra Wang builds Contract Gate, RELAE and Voice Garden. Explore her CAD regression test in brep-bench with seven reported passes and a separate OCCT-Rust regression.">
 <link rel="canonical" href="https://lyrapower.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lyrapower.github.io/">
 <meta property="og:title" content="Lyra Wang · Independent researcher and open-source developer">
-<meta property="og:description" content="Try Lyra Wang’s diamond plug test, implemented for next.BREP, SolidCraft and SpringRep in brep-bench. Explore her tools for AI verification, anatomy and sound.">
+<meta property="og:description" content="Try Lyra Wang’s diamond plug test, with seven reported passes and an OCCT-Rust regression test. Explore her tools for AI verification, anatomy and sound.">
 <meta property="og:image" content="https://lyrapower.github.io/card.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Ring Nebula drawn in particles, beside the words: things you can see, touch, and check for yourself">
@@ -194,8 +194,8 @@
         <input type="range" id="plug-width" min="2.1" max="4" step="0.1" value="3">
       </div>
       <p class="state"><span id="plug-state" role="status">4 corners still leak</span><span class="vol"><span data-t="pl.v">Volume</span> <span id="plug-volume">15.500</span></span></p>
-      <p class="act"><button class="primary" id="seal" type="button" aria-pressed="false" data-t="pl.seal">Seal it</button></p>
-      <p class="fine" data-t="pl.fine">This is <a href="https://github.com/bmander/brep-bench/pull/320">test #320</a> in brep-bench, a benchmark for CAD kernels. I wrote the test and its OCCT implementation. Three other contributors implemented it for <a href="https://github.com/bmander/brep-bench/pull/337">next.BREP</a>, <a href="https://github.com/bmander/brep-bench/pull/350">SolidCraft</a> and <a href="https://github.com/bmander/brep-bench/pull/352">SpringRep</a>, and reported passes in merged pull requests.</p>
+      <p class="act"><button class="primary" id="seal" type="button" aria-pressed="false" data-t="pl.seal">Seal it</button> <button id="sources" type="button" aria-haspopup="dialog" aria-controls="proof" data-t="pl.sources">View evidence ↗</button></p>
+      <p class="fine" data-t="pl.fine">I contributed <a href="https://github.com/bmander/brep-bench/pull/320">brep-bench #320</a> and its OCCT implementation. Seven other kernels have reported passes. OCCT-Rust cites the case in a regression test.</p>
     </div>
   </section>
 
@@ -220,6 +220,19 @@
     </div>
   </section>
 </main>
+
+<dialog id="proof" aria-labelledby="proof-title">
+  <form method="dialog"><button data-t="pl.close">Close ×</button></form>
+  <h2 id="proof-title" data-t="pl.title">Diamond plug</h2>
+  <a href="https://github.com/bmander/brep-bench/pull/320" data-t="pl.case">Original test · brep-bench #320 ↗</a>
+  <h3 data-t="pl.pr">3 merged implementations</h3>
+  <div><a href="https://github.com/bmander/brep-bench/pull/337">next.BREP ↗</a><a href="https://github.com/bmander/brep-bench/pull/350">SolidCraft ↗</a><a href="https://github.com/bmander/brep-bench/pull/352">SpringRep ↗</a></div>
+  <h3 data-t="pl.run">4 published results · volume 15.5</h3>
+  <div><a href="https://github.com/bmander/brep-bench/blob/51575ef83dc79ba821b6573cb047c7fdb0d3e07c/results/kentron.json#L693-L704">Kentron ↗</a><a href="https://github.com/bmander/brep-bench/blob/51575ef83dc79ba821b6573cb047c7fdb0d3e07c/results/leancad.json#L690-L701">LeanCAD ↗</a><a href="https://github.com/bmander/brep-bench/blob/51575ef83dc79ba821b6573cb047c7fdb0d3e07c/results/sculta.json#L692-L703">Sculta ↗</a><a href="https://github.com/bmander/brep-bench/blob/51575ef83dc79ba821b6573cb047c7fdb0d3e07c/results/truck-craft.json#L1646-L1657">Truck-Craft ↗</a></div>
+  <h3 data-t="pl.fix">Kernel regression</h3>
+  <a href="https://github.com/Thrivima-Labs/OCCT-Rust/blob/9b921627a3e1d47830fe2d401138757fc7fac16f/crates/occt-bop/tests/diamond_plug_and_scale.rs#L1-L86">OCCT-Rust ↗</a>
+  <p data-t="pl.note">The test cites a translated-face fix and checks volume, area and shape validity. The seven passes above come from contributor reports and published results. I haven’t independently rerun them here.</p>
+</dialog>
 
 <footer>
   <p data-t="foot">Body model derived from <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> and <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, reduced to points, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Star positions are J2000.</p>
