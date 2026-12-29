@@ -169,3 +169,15 @@ body{touch-action:pan-y pinch-zoom}
 .flat{display:none}
 .still .flat{display:block;width:170px;margin-bottom:24px}
 @media(max-width:820px){.plug{margin-top:12px}#diamond-plug .act{margin-top:12px}}
+
+#sources,#proof button{font:inherit;color:var(--champagne);cursor:pointer;border:0;background:none;min-height:44px;padding:0 10px}
+#sources{margin-left:6px;font-size:15px}
+#proof{width:min(550px,92vw);max-height:86dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:clamp(18px,4vw,36px);color:var(--ink);background:linear-gradient(134deg,#201e32,#100f1b 65%);border:1px solid #e7ca9f55;border-radius:14px;box-shadow:0 25px 90px #050411aa}
+#proof::backdrop{background:#060512b8;backdrop-filter:blur(8px)}
+#proof form{float:right}
+#proof h2{font-size:clamp(24px,6vw,36px);margin-bottom:5px}
+#proof h3{font:500 15px/1.4 var(--text);color:var(--soft);padding-top:14px;margin-top:10px;border-top:1px solid #ffffff20}
+#proof div{display:flex;flex-wrap:wrap;gap:0 18px}
+#proof a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--champagne)}
+#proof p{color:var(--soft);font-size:14px;line-height:1.55;margin-top:10px}
+html:has(#proof[open]){overflow:hidden}
