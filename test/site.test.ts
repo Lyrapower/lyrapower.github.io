@@ -96,3 +96,10 @@ describe('page', () => {
     for (const s of ['Z-Anatomy', 'BodyParts3D', 'CC BY-SA 4.0']) { expect(html).toContain(s); expect(zh.foot).toContain(s); }
   });
 });
+
+it('separates three implementation reports, four published results and one regression', () => {
+  const proof = html.split('<dialog id="proof"')[1]!.split('</dialog>')[0]!;
+  expect([...proof.matchAll(/brep-bench\/pull\/(\d+)/g)].map(m => m[1])).toEqual(['320','337','350','352']);
+  expect([...proof.matchAll(/results\/([\w-]+)\.json#L/g)].map(m => m[1])).toEqual(['kentron','leancad','sculta','truck-craft']);
+  expect(proof).toContain('diamond_plug_and_scale.rs');
+});

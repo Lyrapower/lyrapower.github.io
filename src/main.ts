@@ -460,3 +460,6 @@ render();
   root.classList.add('ready');
   measure();
 })();
+
+// Opening the sources preserves the current plug width and scroll position.
+$('sources').addEventListener('click', () => $<HTMLDialogElement>('proof').showModal());
