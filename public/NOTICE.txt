@@ -6,6 +6,11 @@ body.bin
   License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
   This license applies to body.bin, not to the MIT-licensed code around it.
 
+pain-diary/ (body.png, the figure in both PDFs and the previews)
+  Drawn from the RELAE body model by scripts/body-sheet.py: front and back of the skin, pale shading and an outline.
+  Same sources and license as body.bin: Z-Anatomy, BodyParts3D, CC BY-SA 4.0.
+  The PDFs embed parts of Noto Sans CJK, Copyright 2014-2021 Adobe. SIL Open Font License 1.1.
+
 Fonts
   Marcellus, Copyright (c) 2012 Brian J. Bonislawsky DBA Astigmatic (AOETI). SIL Open Font License 1.1.
   Hanken Grotesk, Copyright 2021 The Hanken Grotesk Project Authors. SIL Open Font License 1.1.

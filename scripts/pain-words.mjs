@@ -125,6 +125,7 @@ export function page() {
 
 <h2>疼的地方，直接指给医生看</h2>
 <p><a href="/bodymap/">RELAE</a> 是一个可以转动的三维人体：点在疼的地方，从皮肤一层层看到骨头，部位名中英文都有，最后生成一页给医生看的记录。不用注册，记录只留在你的手机里。</p>
+<p>想用纸笔记，打印这张<a href="/pain-diary/">中英对照的疼痛日记</a>：用中文勾，医生看英文。</p>
 
 <p class="now">出现心脏病发作的征兆时，先打 911。征兆见<a href="https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack">美国心脏协会的说明</a>。</p>
 </main>
